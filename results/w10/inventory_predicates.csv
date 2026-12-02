@@ -1,0 +1,54 @@
+predicate,subject_class,triples,distinct,mean_length,max_length,prose_share,empty,datatypes,languages,in_scope_triples,scope_types,free_text_by_rule,declared_out_of_scope
+schema:abstract,Movie,376,376,160.4,233,0.992,0,plain:376,none:376,376,abstract,True,
+schema:alternateName,Movie,425,424,19.0,59,0.0,0,plain:425,none:425,0,,False,alternate names (facts)
+schema:alternateName,Person,2753,2592,15.4,58,0.0,0,plain:2753,none:2753,0,,False,alternate names (facts)
+schema:bestRating,AggregateRating,376,1,2.0,2,0.0,0,http://www.w3.org/2001/XMLSchema#integer:376,none:376,0,,False,
+schema:bestRating,AggregateRating (blank),358,1,3.0,3,0.0,0,http://www.w3.org/2001/XMLSchema#integer:358,none:358,0,,False,
+schema:bestRating,Rating (blank),487,1,2.0,2,0.0,0,http://www.w3.org/2001/XMLSchema#integer:487,none:487,0,,False,
+schema:birthDate,Person,3739,3450,10.0,10,0.0,0,http://www.w3.org/2001/XMLSchema#date:3739,none:3739,0,,False,
+schema:caption,ImageObject,34039,22990,57.8,1789,0.039,9,plain:34039,none:34039,0,,False,image captions (facts)
+schema:characterName,PerformanceRole (blank),232492,148071,10.8,86,0.0,6541,plain:232492,none:232492,0,,False,character names (facts)
+schema:contentRating,Movie,370,7,2.5,9,0.0,0,plain:370,none:370,0,,False,
+schema:currency,MonetaryAmount (blank),832,1,3.0,3,0.0,0,plain:832,none:832,0,,False,
+schema:dateCreated,Movie,9,9,10.0,10,0.0,0,http://www.w3.org/2001/XMLSchema#date:9,none:9,0,,False,
+schema:dateCreated,Review (blank),376,367,10.0,10,0.0,0,http://www.w3.org/2001/XMLSchema#date:376,none:376,0,,False,
+schema:datePublished,Movie,63783,377,4.0,10,0.0,0,http://www.w3.org/2001/XMLSchema#date:303|http://www.w3.org/2001/XMLSchema#gYear:63480,none:63783,0,,False,
+schema:description,Award (blank),1622,836,29.1,32,0.0,0,plain:1622,none:1622,0,,False,descriptions of blank nodes (facts)
+schema:description,MonetaryAmount (blank),359,159,23.0,30,0.0,0,plain:359,none:359,0,,False,descriptions of blank nodes (facts)
+schema:description,Person,5484,5484,303.8,538,0.998,0,plain:5484,none:5484,5484,bio,True,
+schema:description,Place (blank),4009,1854,25.1,92,0.0,0,plain:4009,none:4009,0,,False,descriptions of blank nodes (facts)
+schema:description,QuantitativeValue (blank),3054,120,14.3,16,0.0,0,plain:3054,none:3054,0,,False,descriptions of blank nodes (facts)
+schema:description,VideoObject,3847,2860,116.4,2000,0.485,637,plain:3847,none:3847,3210,video_description,True,
+schema:duration,Movie,376,108,6.8,7,0.0,0,http://www.w3.org/2001/XMLSchema#duration:376,none:376,0,,False,
+schema:duration,VideoObject,3847,340,6.6,8,0.0,0,http://www.w3.org/2001/XMLSchema#duration:3847,none:3847,0,,False,
+schema:genre,Movie,2644,174,9.6,23,0.0,0,plain:2644,none:2644,0,,False,
+schema:height,ImageObject,34039,3358,3.5,5,0.0,0,http://www.w3.org/2001/XMLSchema#integer:34039,none:34039,0,,False,
+schema:inLanguage,Movie,772,74,6.9,22,0.0,0,plain:772,none:772,0,,False,
+schema:inLanguage,Review (blank),563,1,7.0,7,0.0,0,plain:563,none:563,0,,False,
+schema:jobTitle,Person,11467,39,7.9,33,0.0,0,plain:11467,none:11467,0,,False,
+schema:keywords,Movie,376,376,65.6,124,0.0,0,plain:376,none:376,0,,True,keywords (facts)
+schema:name,AggregateRating (blank),358,1,16.0,16,0.0,0,plain:358,none:358,0,,False,
+schema:name,Award (blank),369,27,16.1,28,0.0,0,plain:369,none:369,0,,False,
+schema:name,Movie,50518,46409,17.1,110,0.002,0,plain:50518,none:50518,0,,False,names of titles (facts)
+schema:name,MusicComposition (blank),3970,3675,18.4,110,0.005,0,plain:3970,none:3970,0,,False,
+schema:name,MusicRecording (blank),4521,4190,18.2,110,0.004,0,plain:4521,none:4521,0,,False,
+schema:name,Organization,531,530,18.7,59,0.0,0,plain:531,none:531,0,,False,
+schema:name,Person,11105,11094,13.2,69,0.0,0,plain:11105,none:11105,0,,False,names of persons (facts)
+schema:name,Person (blank),376,323,11.2,24,0.0,0,plain:376,none:376,376,username,False,
+schema:name,PropertyValue (blank),473,425,23.6,59,0.0,0,plain:473,none:473,0,,False,
+schema:name,Review (blank),563,375,28.3,158,0.064,0,plain:563,none:563,376,review_title,False,
+schema:name,SoftwareApplication (blank),187,1,19.0,19,0.0,0,plain:187,none:187,0,,False,the AI author's name (fixed)
+schema:name,VideoObject,3847,2472,21.0,80,0.003,0,plain:3847,none:3847,0,,False,
+schema:ratingCount,AggregateRating,376,375,6.2,7,0.0,0,http://www.w3.org/2001/XMLSchema#integer:376,none:376,0,,False,
+schema:ratingValue,AggregateRating,376,20,3.0,3,0.0,0,http://www.w3.org/2001/XMLSchema#decimal:376,none:376,0,,False,
+schema:ratingValue,AggregateRating (blank),358,52,4.0,5,0.0,0,http://www.w3.org/2001/XMLSchema#decimal:358,none:358,0,,False,
+schema:ratingValue,Rating (blank),487,23,2.0,3,0.0,0,http://www.w3.org/2001/XMLSchema#decimal:187|http://www.w3.org/2001/XMLSchema#integer:300,none:487,0,,False,
+schema:reviewBody,Review (blank),563,563,1289.9,6331,1.0,0,plain:563,none:563,563,review_body,True,
+schema:unitCode,QuantitativeValue (blank),3054,1,3.0,3,0.0,0,plain:3054,none:3054,0,,False,
+schema:uploadDate,VideoObject,3847,3842,25.3,32,0.0,0,http://www.w3.org/2001/XMLSchema#dateTime:3847,none:3847,0,,False,
+schema:value,MonetaryAmount (blank),832,324,8.3,25,0.0,0,http://www.w3.org/2001/XMLSchema#decimal:359|http://www.w3.org/2001/XMLSchema#integer:473,none:832,0,,False,
+schema:value,QuantitativeValue (blank),3054,84,4.0,4,0.0,0,http://www.w3.org/2001/XMLSchema#decimal:3054,none:3054,0,,False,
+schema:width,ImageObject,34039,3529,3.7,5,0.0,0,http://www.w3.org/2001/XMLSchema#integer:34039,none:34039,0,,False,
+schema:worstRating,AggregateRating,376,1,1.0,1,0.0,0,http://www.w3.org/2001/XMLSchema#integer:376,none:376,0,,False,
+schema:worstRating,AggregateRating (blank),358,1,1.0,1,0.0,0,http://www.w3.org/2001/XMLSchema#integer:358,none:358,0,,False,
+schema:worstRating,Rating (blank),487,1,1.0,1,0.0,0,http://www.w3.org/2001/XMLSchema#integer:487,none:487,0,,False,

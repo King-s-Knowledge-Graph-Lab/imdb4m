@@ -1,0 +1,13 @@
+{
+  "gold_original_sha256": "cabd2f92ca4459654d8ca5768caf618b38e68545875597277711b11ebe71aa9b",
+  "gold_mapped": "results/w10/QA_gold_mapped.json",
+  "gold_mapped_sha256": "f0ca0ed143f2334d41f0d36b820503f79b69a2ea68ab5c2326e1f23b2de4dd0c",
+  "checks": {
+    "movies": 20,
+    "q6_answers_changed": 20,
+    "q6_answers_left_original": 0,
+    "other_answers_unchanged": true,
+    "same_movies_and_questions": true
+  },
+  "mapping_sha256": "e4a375f9a63d8c0b698f1f03dd337cb354fc45ef0cccf907b95d7fed524f3450"
+}

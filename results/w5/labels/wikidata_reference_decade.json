@@ -1,0 +1,583 @@
+{
+ "attribute": "decade",
+ "endpoint": "https://query.wikidata.org/sparql",
+ "user_agent": "IMDB4M-research/1.2 (aggregate statistics; https://github.com/onradio/imdb4m) python-urllib",
+ "instance": "subclasses",
+ "instance_pattern": "wdt:P31/wdt:P279* wd:Q11424",
+ "year_min": 1980,
+ "year_max": 2025,
+ "retrieved": "2026-11-08T18:57:11+00:00",
+ "query": "PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nSELECT ?year (COUNT(?film) AS ?films) WHERE {\n  { SELECT ?film (MIN(YEAR(?date)) AS ?year) WHERE {\n      ?film wdt:P31/wdt:P279* wd:Q11424 ;\n            wdt:P345 ?imdb ;\n            wdt:P577 ?date .\n      FILTER(STRSTARTS(?imdb, \"tt\"))\n      FILTER(DATATYPE(?date) = xsd:dateTime)\n    } GROUP BY ?film }\n  FILTER(?year >= 1980 && ?year <= 2025)\n} GROUP BY ?year ORDER BY ?year",
+ "attempts": [
+  {
+   "instance": "subclasses",
+   "query": "PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nSELECT ?year (COUNT(?film) AS ?films) WHERE {\n  { SELECT ?film (MIN(YEAR(?date)) AS ?year) WHERE {\n      ?film wdt:P31/wdt:P279* wd:Q11424 ;\n            wdt:P345 ?imdb ;\n            wdt:P577 ?date .\n      FILTER(STRSTARTS(?imdb, \"tt\"))\n      FILTER(DATATYPE(?date) = xsd:dateTime)\n    } GROUP BY ?film }\n  FILTER(?year >= 1980 && ?year <= 2025)\n} GROUP BY ?year ORDER BY ?year",
+   "retrieved": "2026-11-08T18:57:11+00:00",
+   "status": "ok",
+   "seconds": 39.7,
+   "rows": 46
+  }
+ ],
+ "head": {
+  "vars": [
+   "year",
+   "films"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1980"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2562"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1981"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2449"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1982"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2542"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1983"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2418"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1984"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2550"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1985"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2561"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1986"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2593"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1987"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2693"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1988"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2689"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1989"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2720"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1990"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2583"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1991"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2585"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1992"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2475"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1993"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2462"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1994"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2575"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1995"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2603"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1996"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2653"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1997"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2843"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1998"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2916"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1999"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "3085"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2000"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "3168"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2001"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "3469"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2002"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "3588"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2003"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "3775"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2004"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "4031"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2005"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "4596"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2006"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "4939"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2007"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "5095"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2008"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "5406"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2009"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "5467"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2010"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "5479"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2011"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "5667"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2012"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "5793"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2013"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "5897"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2014"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "6118"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2015"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "6243"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2016"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9828"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2017"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "6286"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2018"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "6070"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2019"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "5472"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2020"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "3774"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2021"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "4173"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2022"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "4357"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2023"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "4165"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2024"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "3848"
+    }
+   },
+   {
+    "year": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2025"
+    },
+    "films": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "3238"
+    }
+   }
+  ]
+ }
+}

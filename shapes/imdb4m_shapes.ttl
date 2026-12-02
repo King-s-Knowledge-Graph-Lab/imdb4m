@@ -1,0 +1,1234 @@
+# SHACL shapes for the IMDB4M v1.2 data model (decision #32, 9 Nov 2026).
+# Namespace imdb4msh: is the shapes IRI. The graph and the Wikidata mappings are
+# validated together; these shapes do not modify either file.
+# Violation: structure the data model guarantees. Warning: coverage the paper reports.
+# SHACL-SPARQL is used only where SHACL Core cannot state the constraint.
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix schema: <http://schema.org/> .
+@prefix imdb4msh: <https://github.com/King-s-Knowledge-Graph-Lab/imdb4m/shapes#> .
+
+# ---------------------------------------------------------------------------
+# 3.1 Identifiers
+# ---------------------------------------------------------------------------
+
+imdb4msh:IdentifierShape a sh:NodeShape ;
+    sh:targetNode imdb4msh:IdentifierShape ;
+    sh:severity sh:Violation ;
+    rdfs:label "Identifier" ;
+    rdfs:comment "Every www.imdb.com IRI matches the canonical title, name, company, video, mediaviewer, plotsummary, ratings or criticreviews form, and every schema:countryOfOrigin value is a Wikidata item IRI (Section 3.1)." ;
+    sh:sparql [
+        sh:message "IMDb IRI is not canonical, or a schema:countryOfOrigin value is not a Wikidata item IRI." ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT $this ?value WHERE {
+              {
+                { ?value ?p ?o } UNION { ?s ?p ?value }
+                FILTER(isIRI(?value) && STRSTARTS(STR(?value), "https://www.imdb.com/"))
+                FILTER(!REGEX(STR(?value), "^https://www\\\\.imdb\\\\.com/(title/tt[0-9]+|name/nm[0-9]+|company/co[0-9]+|video/vi[0-9]+)(/mediaviewer/rm[0-9]+|/plotsummary|/ratings|/criticreviews)?/$"))
+              } UNION {
+                ?any schema:countryOfOrigin ?value .
+                FILTER(!isIRI(?value) || !REGEX(STR(?value), "^http://www\\\\.wikidata\\\\.org/entity/Q[0-9]+$"))
+              }
+            }
+        """
+    ] .
+
+imdb4msh:TypingShape a sh:NodeShape ;
+    sh:targetNode imdb4msh:TypingShape ;
+    sh:severity sh:Violation ;
+    rdfs:label "Typing" ;
+    rdfs:comment "Every subject has exactly one rdf:type, and no node has two types (Section 3.1)." ;
+    sh:sparql [
+        sh:message "Subject has no rdf:type, or a node has two types." ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              {
+                ?value ?p ?o .
+                FILTER NOT EXISTS { ?value a ?type }
+              } UNION {
+                ?value a ?t1 .
+                ?value a ?t2 .
+                FILTER(?t1 != ?t2)
+              }
+            }
+        """
+    ] .
+
+imdb4msh:SelfLinkShape a sh:NodeShape ;
+    sh:targetNode imdb4msh:SelfLinkShape ;
+    sh:severity sh:Violation ;
+    rdfs:label "Self-link" ;
+    rdfs:comment "schema:url equals the node for every Movie, Organization, person-tier Person, and ImageObject on m.media-amazon.com. schema:embedUrl equals the node for every VideoObject (Section 3.1)." ;
+    sh:sparql [
+        sh:message "Required self-link is missing or points elsewhere." ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT $this ?value WHERE {
+              {
+                ?value a schema:Movie .
+                FILTER NOT EXISTS { ?value schema:url ?value }
+              } UNION {
+                ?value a schema:Organization .
+                FILTER NOT EXISTS { ?value schema:url ?value }
+              } UNION {
+                ?value a schema:Person ; schema:url ?u .
+                FILTER(?u != ?value)
+              } UNION {
+                ?value a schema:ImageObject .
+                FILTER(isIRI(?value) && STRSTARTS(STR(?value), "https://m.media-amazon.com/"))
+                FILTER NOT EXISTS { ?value schema:url ?value }
+              } UNION {
+                ?value a schema:VideoObject .
+                FILTER NOT EXISTS { ?value schema:embedUrl ?value }
+              }
+            }
+        """
+    ] .
+
+# ---------------------------------------------------------------------------
+# 3.2 Movie
+# ---------------------------------------------------------------------------
+
+imdb4msh:MovieShape a sh:NodeShape ;
+    sh:targetClass schema:Movie ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie" ;
+    rdfs:comment "Cardinality and value types of a schema:Movie (Section 3.2)." ;
+    sh:property imdb4msh:Movie-name, imdb4msh:Movie-url, imdb4msh:Movie-datePublished,
+        imdb4msh:Movie-actor, imdb4msh:Movie-director, imdb4msh:Movie-creator,
+        imdb4msh:Movie-productionCompany, imdb4msh:Movie-image, imdb4msh:Movie-trailer,
+        imdb4msh:Movie-audio, imdb4msh:Movie-subjectOf, imdb4msh:Movie-review,
+        imdb4msh:Movie-aggregateRating, imdb4msh:Movie-productionBudget,
+        imdb4msh:Movie-countryOfOrigin, imdb4msh:Movie-duration, imdb4msh:Movie-isSimilarTo,
+        imdb4msh:Movie-thumbnail, imdb4msh:Movie-datePublished-min1, imdb4msh:Movie-datePublished-max1,
+        imdb4msh:Movie-name-max1, imdb4msh:Movie-isSimilarTo-typed .
+
+imdb4msh:Movie-name a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie name" ;
+    rdfs:comment "A movie has at least one schema:name of datatype xsd:string." .
+
+imdb4msh:Movie-url a sh:PropertyShape ;
+    sh:path schema:url ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie URL" ;
+    rdfs:comment "A movie has exactly one schema:url IRI." .
+
+imdb4msh:Movie-datePublished a sh:PropertyShape ;
+    sh:path schema:datePublished ;
+    sh:or ( imdb4msh:gYear imdb4msh:date ) ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie release date datatype" ;
+    rdfs:comment "schema:datePublished is xsd:gYear or xsd:date." .
+
+imdb4msh:gYear sh:datatype xsd:gYear .
+imdb4msh:date sh:datatype xsd:date .
+imdb4msh:integer sh:datatype xsd:integer .
+imdb4msh:decimal sh:datatype xsd:decimal .
+
+imdb4msh:Movie-actor a sh:PropertyShape ;
+    sh:path schema:actor ;
+    sh:or ( imdb4msh:Movie-actor-role imdb4msh:Movie-actor-person ) ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie actor" ;
+    rdfs:comment "schema:actor is a PerformanceRole or a Person." .
+
+imdb4msh:Movie-actor-role sh:class schema:PerformanceRole .
+imdb4msh:Movie-actor-person sh:class schema:Person .
+
+imdb4msh:Movie-director a sh:PropertyShape ;
+    sh:path schema:director ;
+    sh:class schema:Person ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie director" ;
+    rdfs:comment "schema:director is a Person." .
+
+imdb4msh:Movie-creator a sh:PropertyShape ;
+    sh:path schema:creator ;
+    sh:class schema:Person ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie creator" ;
+    rdfs:comment "schema:creator is a Person." .
+
+imdb4msh:Movie-productionCompany a sh:PropertyShape ;
+    sh:path schema:productionCompany ;
+    sh:class schema:Organization ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie production company" ;
+    rdfs:comment "schema:productionCompany is an Organization." .
+
+imdb4msh:Movie-image a sh:PropertyShape ;
+    sh:path schema:image ;
+    sh:class schema:ImageObject ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie image" ;
+    rdfs:comment "schema:image is an ImageObject." .
+
+imdb4msh:Movie-trailer a sh:PropertyShape ;
+    sh:path schema:trailer ;
+    sh:maxCount 1 ;
+    sh:class schema:VideoObject ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie trailer" ;
+    rdfs:comment "A movie has at most one schema:trailer, and it is a VideoObject." .
+
+imdb4msh:Movie-audio a sh:PropertyShape ;
+    sh:path schema:audio ;
+    sh:class schema:MusicRecording ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie audio" ;
+    rdfs:comment "schema:audio on a movie is a MusicRecording." .
+
+imdb4msh:Movie-subjectOf a sh:PropertyShape ;
+    sh:path schema:subjectOf ;
+    sh:maxCount 1 ;
+    sh:class schema:WebPage ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie subject of" ;
+    rdfs:comment "A movie has at most one schema:subjectOf, and it is a WebPage." .
+
+imdb4msh:Movie-review a sh:PropertyShape ;
+    sh:path schema:review ;
+    sh:class schema:Review ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie review" ;
+    rdfs:comment "schema:review is a Review." .
+
+imdb4msh:Movie-aggregateRating a sh:PropertyShape ;
+    sh:path schema:aggregateRating ;
+    sh:class schema:AggregateRating ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie aggregate rating" ;
+    rdfs:comment "schema:aggregateRating is an AggregateRating." .
+
+imdb4msh:Movie-productionBudget a sh:PropertyShape ;
+    sh:path schema:productionBudget ;
+    sh:maxCount 1 ;
+    sh:class schema:MonetaryAmount ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie budget" ;
+    rdfs:comment "A movie has at most one schema:productionBudget, and it is a MonetaryAmount." .
+
+imdb4msh:Movie-countryOfOrigin a sh:PropertyShape ;
+    sh:path schema:countryOfOrigin ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie country of origin" ;
+    rdfs:comment "A movie has at most one schema:countryOfOrigin, and it is an IRI." .
+
+imdb4msh:Movie-duration a sh:PropertyShape ;
+    sh:path schema:duration ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:duration ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie duration" ;
+    rdfs:comment "A movie has at most one schema:duration, of datatype xsd:duration." .
+
+imdb4msh:Movie-isSimilarTo a sh:PropertyShape ;
+    sh:path schema:isSimilarTo ;
+    sh:nodeKind sh:IRI ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie similar IRI" ;
+    rdfs:comment "schema:isSimilarTo is an IRI." .
+
+imdb4msh:Movie-thumbnail a sh:PropertyShape ;
+    sh:path schema:thumbnail ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://m\\.media-amazon\\.com/" ;
+    sh:severity sh:Violation ;
+    rdfs:label "Movie thumbnail" ;
+    rdfs:comment "A movie has at most one schema:thumbnail, an IRI on m.media-amazon.com." .
+
+imdb4msh:Movie-datePublished-min1 a sh:PropertyShape ;
+    sh:path schema:datePublished ;
+    sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Movie has a release date" ;
+    rdfs:comment "Warning: a movie has at least one schema:datePublished. Expected failing focus nodes: 151." .
+
+imdb4msh:Movie-datePublished-max1 a sh:PropertyShape ;
+    sh:path schema:datePublished ;
+    sh:maxCount 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Movie has one release date" ;
+    rdfs:comment "Warning: a movie has at most one schema:datePublished. Expected failing focus nodes: 5577." .
+
+imdb4msh:Movie-name-max1 a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:maxCount 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Movie has one name" ;
+    rdfs:comment "Warning: a movie has at most one schema:name. Expected failing focus nodes: 133." .
+
+imdb4msh:Movie-isSimilarTo-typed a sh:PropertyShape ;
+    sh:path schema:isSimilarTo ;
+    sh:class schema:Movie ;
+    sh:severity sh:Warning ;
+    rdfs:label "Similar title is a movie" ;
+    rdfs:comment "Warning: schema:isSimilarTo is a Movie. Expected results: 351, on the seed movies that hold the untyped targets." .
+
+# ---------------------------------------------------------------------------
+# 3.3 Seed movie (subjects of schema:abstract)
+# ---------------------------------------------------------------------------
+
+imdb4msh:SeedMovieShape a sh:NodeShape ;
+    sh:targetSubjectsOf schema:abstract ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie" ;
+    rdfs:comment "The 376 seed movies, the subjects of schema:abstract (Section 3.3)." ;
+    sh:property imdb4msh:SeedMovie-datePublished, imdb4msh:SeedMovie-abstract, imdb4msh:SeedMovie-keywords,
+        imdb4msh:SeedMovie-duration, imdb4msh:SeedMovie-url, imdb4msh:SeedMovie-subjectOf,
+        imdb4msh:SeedMovie-countryOfOrigin, imdb4msh:SeedMovie-thumbnail, imdb4msh:SeedMovie-genre,
+        imdb4msh:SeedMovie-image, imdb4msh:SeedMovie-isSimilarTo, imdb4msh:SeedMovie-director,
+        imdb4msh:SeedMovie-creator, imdb4msh:SeedMovie-productionCompany, imdb4msh:SeedMovie-inLanguage,
+        imdb4msh:SeedMovie-review, imdb4msh:SeedMovie-aggregateRating, imdb4msh:SeedMovie-sameAs,
+        imdb4msh:SeedMovie-trailer, imdb4msh:SeedMovie-contentRating, imdb4msh:SeedMovie-audio,
+        imdb4msh:SeedMovie-productionBudget .
+
+imdb4msh:SeedMovie-datePublished a sh:PropertyShape ;
+    sh:path schema:datePublished ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie one release date" ;
+    rdfs:comment "A seed movie has exactly one schema:datePublished (the date rule)." .
+
+imdb4msh:SeedMovie-abstract a sh:PropertyShape ;
+    sh:path schema:abstract ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie abstract" ;
+    rdfs:comment "A seed movie has exactly one schema:abstract." .
+
+imdb4msh:SeedMovie-keywords a sh:PropertyShape ;
+    sh:path schema:keywords ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie keywords" ;
+    rdfs:comment "A seed movie has exactly one schema:keywords." .
+
+imdb4msh:SeedMovie-duration a sh:PropertyShape ;
+    sh:path schema:duration ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie duration" ;
+    rdfs:comment "A seed movie has exactly one schema:duration." .
+
+imdb4msh:SeedMovie-url a sh:PropertyShape ;
+    sh:path schema:url ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie URL" ;
+    rdfs:comment "A seed movie has exactly one schema:url." .
+
+imdb4msh:SeedMovie-subjectOf a sh:PropertyShape ;
+    sh:path schema:subjectOf ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie subject of" ;
+    rdfs:comment "A seed movie has exactly one schema:subjectOf." .
+
+imdb4msh:SeedMovie-countryOfOrigin a sh:PropertyShape ;
+    sh:path schema:countryOfOrigin ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie country" ;
+    rdfs:comment "A seed movie has exactly one schema:countryOfOrigin." .
+
+imdb4msh:SeedMovie-thumbnail a sh:PropertyShape ;
+    sh:path schema:thumbnail ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie thumbnail" ;
+    rdfs:comment "A seed movie has exactly one schema:thumbnail." .
+
+imdb4msh:SeedMovie-genre a sh:PropertyShape ;
+    sh:path schema:genre ; sh:minCount 2 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie genres" ;
+    rdfs:comment "A seed movie has at least two schema:genre values." .
+
+imdb4msh:SeedMovie-image a sh:PropertyShape ;
+    sh:path schema:image ; sh:minCount 5 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie images" ;
+    rdfs:comment "A seed movie has at least five schema:image values." .
+
+imdb4msh:SeedMovie-isSimilarTo a sh:PropertyShape ;
+    sh:path schema:isSimilarTo ; sh:minCount 8 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie similar titles" ;
+    rdfs:comment "A seed movie has at least eight schema:isSimilarTo values." .
+
+imdb4msh:SeedMovie-director a sh:PropertyShape ;
+    sh:path schema:director ; sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie director" ;
+    rdfs:comment "A seed movie has at least one schema:director." .
+
+imdb4msh:SeedMovie-creator a sh:PropertyShape ;
+    sh:path schema:creator ; sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie creator" ;
+    rdfs:comment "A seed movie has at least one schema:creator." .
+
+imdb4msh:SeedMovie-productionCompany a sh:PropertyShape ;
+    sh:path schema:productionCompany ; sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie production company" ;
+    rdfs:comment "A seed movie has at least one schema:productionCompany." .
+
+imdb4msh:SeedMovie-inLanguage a sh:PropertyShape ;
+    sh:path schema:inLanguage ; sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie language" ;
+    rdfs:comment "A seed movie has at least one schema:inLanguage." .
+
+imdb4msh:SeedMovie-review a sh:PropertyShape ;
+    sh:path schema:review ; sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie review" ;
+    rdfs:comment "A seed movie has at least one schema:review." .
+
+imdb4msh:SeedMovie-aggregateRating a sh:PropertyShape ;
+    sh:path schema:aggregateRating ; sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie aggregate rating" ;
+    rdfs:comment "A seed movie has at least one schema:aggregateRating." .
+
+imdb4msh:SeedMovie-sameAs a sh:PropertyShape ;
+    sh:path owl:sameAs ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie Wikidata link" ;
+    rdfs:comment "A seed movie has exactly one owl:sameAs, from the mappings file." .
+
+imdb4msh:SeedMovie-imdbRating a sh:NodeShape ;
+    sh:targetSubjectsOf schema:abstract ;
+    sh:severity sh:Violation ;
+    rdfs:label "Seed movie IMDb rating" ;
+    rdfs:comment "A seed movie has exactly one aggregate rating whose IRI ends with /ratings/ (the IMDb rating)." ;
+    sh:sparql [
+        sh:message "Seed movie has no IMDb aggregate rating (IRI ending /ratings/)." ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT $this WHERE {
+              FILTER NOT EXISTS {
+                $this schema:aggregateRating ?r .
+                FILTER(isIRI(?r) && STRENDS(STR(?r), "/ratings/"))
+              }
+            }
+        """
+    ] , [
+        sh:message "Seed movie has more than one IMDb aggregate rating." ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT $this WHERE {
+              $this schema:aggregateRating ?a, ?b .
+              FILTER(isIRI(?a) && isIRI(?b) && STRENDS(STR(?a), "/ratings/") && STRENDS(STR(?b), "/ratings/") && STR(?a) < STR(?b))
+            }
+        """
+    ] .
+
+imdb4msh:SeedMovie-trailer a sh:PropertyShape ;
+    sh:path schema:trailer ; sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Seed movie trailer" ;
+    rdfs:comment "Warning: a seed movie has at least one schema:trailer. Expected failing focus nodes: 3." .
+
+imdb4msh:SeedMovie-contentRating a sh:PropertyShape ;
+    sh:path schema:contentRating ; sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Seed movie content rating" ;
+    rdfs:comment "Warning: a seed movie has at least one schema:contentRating. Expected failing focus nodes: 6." .
+
+imdb4msh:SeedMovie-audio a sh:PropertyShape ;
+    sh:path schema:audio ; sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Seed movie soundtrack" ;
+    rdfs:comment "Warning: a seed movie has at least one schema:audio. Expected failing focus nodes: 19." .
+
+imdb4msh:SeedMovie-productionBudget a sh:PropertyShape ;
+    sh:path schema:productionBudget ; sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Seed movie budget" ;
+    rdfs:comment "Warning: a seed movie has at least one schema:productionBudget. Expected failing focus nodes: 17." .
+
+imdb4msh:SeedMovie-actorRole a sh:NodeShape ;
+    sh:targetSubjectsOf schema:abstract ;
+    sh:severity sh:Warning ;
+    rdfs:label "Seed movie performance role" ;
+    rdfs:comment "Warning: a seed movie has at least one schema:actor that is a PerformanceRole (D21). Expected failing focus nodes: 6." ;
+    sh:sparql [
+        sh:message "Seed movie has no schema:actor that is a PerformanceRole." ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT $this WHERE {
+              FILTER NOT EXISTS { $this schema:actor ?role . ?role a schema:PerformanceRole }
+            }
+        """
+    ] .
+
+# ---------------------------------------------------------------------------
+# 3.4 Persons
+# ---------------------------------------------------------------------------
+
+imdb4msh:PersonShape a sh:NodeShape ;
+    sh:targetClass schema:Person ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person" ;
+    rdfs:comment "Cardinality and value types of a schema:Person (Section 3.4)." ;
+    sh:property imdb4msh:Person-name, imdb4msh:Person-birthDate, imdb4msh:Person-birthPlace,
+        imdb4msh:Person-height, imdb4msh:Person-video, imdb4msh:Person-image, imdb4msh:Person-award,
+        imdb4msh:Person-additionalProperty, imdb4msh:Person-performerIn, imdb4msh:Person-url,
+        imdb4msh:Person-sameAs .
+
+imdb4msh:Person-name a sh:PropertyShape ;
+    sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person name" ;
+    rdfs:comment "A person has exactly one schema:name of datatype xsd:string." .
+
+imdb4msh:Person-birthDate a sh:PropertyShape ;
+    sh:path schema:birthDate ; sh:maxCount 1 ; sh:datatype xsd:date ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person birth date" ;
+    rdfs:comment "A person has at most one schema:birthDate, of datatype xsd:date." .
+
+imdb4msh:Person-birthPlace a sh:PropertyShape ;
+    sh:path schema:birthPlace ; sh:maxCount 1 ; sh:class schema:Place ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person birth place" ;
+    rdfs:comment "A person has at most one schema:birthPlace, and it is a Place." .
+
+imdb4msh:Person-height a sh:PropertyShape ;
+    sh:path schema:height ; sh:maxCount 1 ; sh:class schema:QuantitativeValue ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person height" ;
+    rdfs:comment "A person has at most one schema:height, and it is a QuantitativeValue." .
+
+imdb4msh:Person-video a sh:PropertyShape ;
+    sh:path schema:video ; sh:maxCount 1 ; sh:class schema:VideoObject ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person video" ;
+    rdfs:comment "A person has at most one schema:video, and it is a VideoObject." .
+
+imdb4msh:Person-image a sh:PropertyShape ;
+    sh:path schema:image ; sh:class schema:ImageObject ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person image" ;
+    rdfs:comment "schema:image on a person is an ImageObject." .
+
+imdb4msh:Person-award a sh:PropertyShape ;
+    sh:path schema:award ; sh:class schema:Award ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person award" ;
+    rdfs:comment "schema:award is an Award." .
+
+imdb4msh:Person-additionalProperty a sh:PropertyShape ;
+    sh:path schema:additionalProperty ; sh:class schema:PropertyValue ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person additional property" ;
+    rdfs:comment "schema:additionalProperty is a PropertyValue." .
+
+imdb4msh:Person-performerIn a sh:PropertyShape ;
+    sh:path schema:performerIn ; sh:class schema:Movie ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person performer in" ;
+    rdfs:comment "schema:performerIn is a Movie." .
+
+imdb4msh:Person-url a sh:PropertyShape ;
+    sh:path schema:url ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person URL" ;
+    rdfs:comment "A person has at most one schema:url." .
+
+imdb4msh:Person-sameAs a sh:PropertyShape ;
+    sh:path schema:sameAs ; sh:nodeKind sh:IRI ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person sameAs" ;
+    rdfs:comment "schema:sameAs is an IRI. Hosts are otherwise unconstrained." .
+
+imdb4msh:ReviewAuthorShape a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT ?this WHERE { ?this a schema:Person FILTER(isBlank(?this)) }
+        """
+    ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:severity sh:Violation ;
+    rdfs:label "Review author" ;
+    rdfs:comment "A blank-node person (a review author) is closed: only rdf:type and schema:name. Not the objects of schema:author, because MusicComposition also uses author (Section 3.4)." ;
+    sh:property imdb4msh:ReviewAuthor-name .
+
+imdb4msh:ReviewAuthor-name a sh:PropertyShape ;
+    sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+    sh:severity sh:Violation ;
+    rdfs:label "Review author name" ;
+    rdfs:comment "A review author has exactly one schema:name of datatype xsd:string." .
+
+imdb4msh:PersonTierShape a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT ?this WHERE { ?this a schema:Person ; schema:url ?u }
+        """
+    ] ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person tier" ;
+    rdfs:comment "The 5484 persons with schema:url. This set is the subjects of schema:description among persons. schema:jobTitle is a different set and is not the target (Section 3.4)." ;
+    sh:property imdb4msh:PersonTier-description, imdb4msh:PersonTier-jobTitle, imdb4msh:PersonTier-image,
+        imdb4msh:PersonTier-video, imdb4msh:PersonTier-birthDate .
+
+imdb4msh:PersonTier-description a sh:PropertyShape ;
+    sh:path schema:description ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person tier description" ;
+    rdfs:comment "A person-tier person has exactly one schema:description." .
+
+imdb4msh:PersonTier-jobTitle a sh:PropertyShape ;
+    sh:path schema:jobTitle ; sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Person tier job title" ;
+    rdfs:comment "Warning: a person-tier person has at least one schema:jobTitle. Expected failing focus nodes: 13." .
+
+imdb4msh:PersonTier-image a sh:PropertyShape ;
+    sh:path schema:image ; sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Person tier image" ;
+    rdfs:comment "Warning: a person-tier person has at least one schema:image (coverage 77.53%). Expected failing focus nodes: 1232." .
+
+imdb4msh:PersonTier-video a sh:PropertyShape ;
+    sh:path schema:video ; sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Person tier video" ;
+    rdfs:comment "Warning: a person-tier person has at least one schema:video (coverage 72.52%). Expected failing focus nodes: 1507." .
+
+imdb4msh:PersonTier-birthDate a sh:PropertyShape ;
+    sh:path schema:birthDate ; sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Person tier birth date" ;
+    rdfs:comment "Warning: a person-tier person has at least one schema:birthDate. Expected failing focus nodes: 1745." .
+
+imdb4msh:PersonTier-exclusive a sh:NodeShape ;
+    sh:targetNode imdb4msh:PersonTier-exclusive ;
+    sh:severity sh:Violation ;
+    rdfs:label "Person tier property scope" ;
+    rdfs:comment "On a person, schema:jobTitle, image, video, birthDate, birthPlace, height, award, additionalProperty and description occur only on the person tier (Section 3.4)." ;
+    sh:sparql [
+        sh:message "A person outside the tier uses a person-tier property." ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT $this ?value WHERE {
+              ?value a schema:Person ; ?p ?o .
+              FILTER(?p IN (schema:jobTitle, schema:image, schema:video, schema:birthDate, schema:birthPlace, schema:height, schema:award, schema:additionalProperty, schema:description))
+              FILTER NOT EXISTS { ?value schema:url ?u }
+            }
+        """
+    ] .
+
+imdb4msh:WikidataLinkShape a sh:NodeShape ;
+    sh:targetSubjectsOf owl:sameAs ;
+    sh:severity sh:Violation ;
+    rdfs:label "Wikidata link" ;
+    rdfs:comment "Every owl:sameAs subject is a Person or a Movie, has exactly one Wikidata IRI, and no two subjects share an object (Section 3.4)." ;
+    sh:or ( imdb4msh:WikidataLink-person imdb4msh:WikidataLink-movie ) ;
+    sh:property imdb4msh:WikidataLink-sameAs ;
+    sh:sparql [
+        sh:message "Two subjects share one Wikidata IRI." ;
+        sh:select """
+            SELECT $this WHERE {
+              $this owl:sameAs ?qid .
+              ?other owl:sameAs ?qid .
+              FILTER(?other != $this)
+            }
+        """
+    ] .
+
+imdb4msh:WikidataLink-person sh:class schema:Person .
+imdb4msh:WikidataLink-movie sh:class schema:Movie .
+
+imdb4msh:WikidataLink-sameAs a sh:PropertyShape ;
+    sh:path owl:sameAs ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^http://www\\.wikidata\\.org/entity/Q[0-9]+$" ;
+    sh:severity sh:Violation ;
+    rdfs:label "Wikidata IRI" ;
+    rdfs:comment "owl:sameAs is exactly one IRI matching http://www.wikidata.org/entity/Qdddd." .
+
+# ---------------------------------------------------------------------------
+# 3.5 Roles and media
+# ---------------------------------------------------------------------------
+
+imdb4msh:PerformanceRoleShape a sh:NodeShape ;
+    sh:targetClass schema:PerformanceRole ;
+    sh:severity sh:Violation ;
+    rdfs:label "Performance role" ;
+    rdfs:comment "A performance role (Section 3.5)." ;
+    sh:property imdb4msh:PerformanceRole-actor, imdb4msh:PerformanceRole-characterName,
+        imdb4msh:PerformanceRole-characterName-nonempty .
+
+imdb4msh:PerformanceRole-actor a sh:PropertyShape ;
+    sh:path schema:actor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:Person ;
+    sh:severity sh:Violation ;
+    rdfs:label "Role actor" ;
+    rdfs:comment "A performance role has exactly one schema:actor, and it is a Person." .
+
+imdb4msh:PerformanceRole-characterName a sh:PropertyShape ;
+    sh:path schema:characterName ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+    sh:severity sh:Violation ;
+    rdfs:label "Role character name" ;
+    rdfs:comment "A performance role has exactly one schema:characterName of datatype xsd:string." .
+
+imdb4msh:PerformanceRole-characterName-nonempty a sh:PropertyShape ;
+    sh:path schema:characterName ; sh:minLength 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Role character name non-empty" ;
+    rdfs:comment "Warning: schema:characterName is not empty. Expected failing focus nodes: 6541." .
+
+imdb4msh:ImageObjectShape a sh:NodeShape ;
+    sh:targetClass schema:ImageObject ;
+    sh:severity sh:Violation ;
+    rdfs:label "Image" ;
+    rdfs:comment "An image object (Section 3.5)." ;
+    sh:property imdb4msh:ImageObject-url, imdb4msh:ImageObject-width, imdb4msh:ImageObject-height,
+        imdb4msh:ImageObject-caption, imdb4msh:ImageObject-mainEntity, imdb4msh:ImageObject-caption-nonempty .
+
+imdb4msh:ImageObject-url a sh:PropertyShape ;
+    sh:path schema:url ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+    sh:pattern "^https://m\\.media-amazon\\.com/images/" ;
+    sh:severity sh:Violation ;
+    rdfs:label "Image URL" ;
+    rdfs:comment "An image has exactly one schema:url IRI starting with https://m.media-amazon.com/images/." .
+
+imdb4msh:ImageObject-width a sh:PropertyShape ;
+    sh:path schema:width ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+    sh:severity sh:Violation ;
+    rdfs:label "Image width" ;
+    rdfs:comment "An image has exactly one schema:width of datatype xsd:integer." .
+
+imdb4msh:ImageObject-height a sh:PropertyShape ;
+    sh:path schema:height ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+    sh:severity sh:Violation ;
+    rdfs:label "Image height" ;
+    rdfs:comment "An image has exactly one schema:height of datatype xsd:integer." .
+
+imdb4msh:ImageObject-caption a sh:PropertyShape ;
+    sh:path schema:caption ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+    sh:severity sh:Violation ;
+    rdfs:label "Image caption" ;
+    rdfs:comment "An image has exactly one schema:caption of datatype xsd:string." .
+
+imdb4msh:ImageObject-mainEntity a sh:PropertyShape ;
+    sh:path schema:mainEntity ; sh:class schema:Person ;
+    sh:severity sh:Violation ;
+    rdfs:label "Image main entity" ;
+    rdfs:comment "schema:mainEntity on an image is a Person." .
+
+imdb4msh:ImageObject-caption-nonempty a sh:PropertyShape ;
+    sh:path schema:caption ; sh:minLength 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Image caption non-empty" ;
+    rdfs:comment "Warning: schema:caption is not empty. Expected failing focus nodes: 9." .
+
+imdb4msh:VideoObjectShape a sh:NodeShape ;
+    sh:targetClass schema:VideoObject ;
+    sh:severity sh:Violation ;
+    rdfs:label "Video" ;
+    rdfs:comment "A video object (Section 3.5)." ;
+    sh:property imdb4msh:VideoObject-name, imdb4msh:VideoObject-description, imdb4msh:VideoObject-embedUrl,
+        imdb4msh:VideoObject-thumbnailUrl, imdb4msh:VideoObject-duration, imdb4msh:VideoObject-uploadDate,
+        imdb4msh:VideoObject-audio, imdb4msh:VideoObject-description-nonempty .
+
+imdb4msh:VideoObject-name a sh:PropertyShape ;
+    sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Video name" ;
+    rdfs:comment "A video has exactly one schema:name." .
+
+imdb4msh:VideoObject-description a sh:PropertyShape ;
+    sh:path schema:description ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Video description" ;
+    rdfs:comment "A video has exactly one schema:description." .
+
+imdb4msh:VideoObject-embedUrl a sh:PropertyShape ;
+    sh:path schema:embedUrl ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Video embed URL" ;
+    rdfs:comment "A video has exactly one schema:embedUrl." .
+
+imdb4msh:VideoObject-thumbnailUrl a sh:PropertyShape ;
+    sh:path schema:thumbnailUrl ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+    sh:pattern "^https://m\\.media-amazon\\.com/" ;
+    sh:severity sh:Violation ;
+    rdfs:label "Video thumbnail URL" ;
+    rdfs:comment "A video has exactly one schema:thumbnailUrl on m.media-amazon.com." .
+
+imdb4msh:VideoObject-duration a sh:PropertyShape ;
+    sh:path schema:duration ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:duration ;
+    sh:severity sh:Violation ;
+    rdfs:label "Video duration" ;
+    rdfs:comment "A video has exactly one schema:duration of datatype xsd:duration." .
+
+imdb4msh:VideoObject-uploadDate a sh:PropertyShape ;
+    sh:path schema:uploadDate ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+    sh:severity sh:Violation ;
+    rdfs:label "Video upload date" ;
+    rdfs:comment "A video has exactly one schema:uploadDate of datatype xsd:dateTime." .
+
+imdb4msh:VideoObject-audio a sh:PropertyShape ;
+    sh:path schema:audio ; sh:maxCount 1 ; sh:class schema:AudioObject ;
+    sh:severity sh:Violation ;
+    rdfs:label "Video audio" ;
+    rdfs:comment "A video has at most one schema:audio, and it is an AudioObject." .
+
+imdb4msh:VideoObject-description-nonempty a sh:PropertyShape ;
+    sh:path schema:description ; sh:minLength 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Video description non-empty" ;
+    rdfs:comment "Warning: schema:description on a video is not empty. Expected failing focus nodes: 637." .
+
+imdb4msh:AudioObjectShape a sh:NodeShape ;
+    sh:targetClass schema:AudioObject ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:severity sh:Violation ;
+    rdfs:label "Audio object" ;
+    rdfs:comment "Person-audio AudioObject: closed to rdf:type and schema:isBasedOn, and the video it is based on is the only node that links back with schema:audio (Section 3.5)." ;
+    sh:property imdb4msh:AudioObject-isBasedOn ;
+    sh:sparql [
+        sh:message "The video this audio is based on does not link back with schema:audio." ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT $this WHERE {
+              $this schema:isBasedOn ?video .
+              FILTER NOT EXISTS { ?video schema:audio $this }
+            }
+        """
+    ] , [
+        sh:message "A node other than the source video links to this audio with schema:audio." ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT $this WHERE {
+              $this schema:isBasedOn ?video .
+              ?other schema:audio $this .
+              FILTER(?other != ?video)
+            }
+        """
+    ] .
+
+imdb4msh:AudioObject-isBasedOn a sh:PropertyShape ;
+    sh:path schema:isBasedOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:VideoObject ;
+    sh:severity sh:Violation ;
+    rdfs:label "Audio based on" ;
+    rdfs:comment "An audio object has exactly one schema:isBasedOn, and it is a VideoObject." .
+
+imdb4msh:MusicRecordingShape a sh:NodeShape ;
+    sh:targetClass schema:MusicRecording ;
+    sh:severity sh:Violation ;
+    rdfs:label "Music recording" ;
+    rdfs:comment "A soundtrack recording (Section 3.5)." ;
+    sh:property imdb4msh:MusicRecording-name, imdb4msh:MusicRecording-url, imdb4msh:MusicRecording-byArtist,
+        imdb4msh:MusicRecording-producer, imdb4msh:MusicRecording-recordingOf, imdb4msh:MusicRecording-url-min1 .
+
+imdb4msh:MusicRecording-name a sh:PropertyShape ;
+    sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Recording name" ;
+    rdfs:comment "A recording has exactly one schema:name." .
+
+imdb4msh:MusicRecording-url a sh:PropertyShape ;
+    sh:path schema:url ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+    sh:pattern "^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_-]{11}$" ;
+    sh:severity sh:Violation ;
+    rdfs:label "Recording URL" ;
+    rdfs:comment "A recording has at most one schema:url, a YouTube watch IRI." .
+
+imdb4msh:MusicRecording-byArtist a sh:PropertyShape ;
+    sh:path schema:byArtist ; sh:class schema:Person ;
+    sh:severity sh:Violation ;
+    rdfs:label "Recording artist" ;
+    rdfs:comment "schema:byArtist is a Person." .
+
+imdb4msh:MusicRecording-producer a sh:PropertyShape ;
+    sh:path schema:producer ; sh:class schema:Person ;
+    sh:severity sh:Violation ;
+    rdfs:label "Recording producer" ;
+    rdfs:comment "schema:producer is a Person." .
+
+imdb4msh:MusicRecording-recordingOf a sh:PropertyShape ;
+    sh:path schema:recordingOf ; sh:maxCount 1 ; sh:class schema:MusicComposition ;
+    sh:severity sh:Violation ;
+    rdfs:label "Recording of" ;
+    rdfs:comment "A recording has at most one schema:recordingOf, and it is a MusicComposition." .
+
+imdb4msh:MusicRecording-url-min1 a sh:PropertyShape ;
+    sh:path schema:url ; sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    rdfs:label "Recording has a URL" ;
+    rdfs:comment "Warning: a recording has at least one schema:url. Expected failing focus nodes: 506." .
+
+imdb4msh:MusicCompositionShape a sh:NodeShape ;
+    sh:targetClass schema:MusicComposition ;
+    sh:severity sh:Violation ;
+    rdfs:label "Music composition" ;
+    rdfs:comment "A composition (Section 3.5)." ;
+    sh:property imdb4msh:MusicComposition-name, imdb4msh:MusicComposition-author,
+        imdb4msh:MusicComposition-composer, imdb4msh:MusicComposition-lyricist .
+
+imdb4msh:MusicComposition-name a sh:PropertyShape ;
+    sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Composition name" ;
+    rdfs:comment "A composition has exactly one schema:name." .
+
+imdb4msh:MusicComposition-author a sh:PropertyShape ;
+    sh:path schema:author ; sh:class schema:Person ;
+    sh:severity sh:Violation ;
+    rdfs:label "Composition author" ;
+    rdfs:comment "schema:author on a composition is a Person." .
+
+imdb4msh:MusicComposition-composer a sh:PropertyShape ;
+    sh:path schema:composer ; sh:class schema:Person ;
+    sh:severity sh:Violation ;
+    rdfs:label "Composition composer" ;
+    rdfs:comment "schema:composer is a Person." .
+
+imdb4msh:MusicComposition-lyricist a sh:PropertyShape ;
+    sh:path schema:lyricist ; sh:class schema:Person ;
+    sh:severity sh:Violation ;
+    rdfs:label "Composition lyricist" ;
+    rdfs:comment "schema:lyricist is a Person." .
+
+imdb4msh:WebPageShape a sh:NodeShape ;
+    sh:targetClass schema:WebPage ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:pattern "^https://www\\.imdb\\.com/title/tt[0-9]+/plotsummary/$" ;
+    sh:severity sh:Violation ;
+    rdfs:label "Plot page" ;
+    rdfs:comment "A plot WebPage is closed (the synopsis text is not in the graph, D17), its IRI is a title plotsummary page, and exactly one seed movie with the same tt identifier points to it with schema:subjectOf (Section 3.5)." ;
+    sh:sparql [
+        sh:message "The plot page is not the schema:subjectOf of the seed movie with the same tt identifier." ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT $this WHERE {
+              BIND(IRI(REPLACE(STR($this), "plotsummary/$", "")) AS ?movie)
+              FILTER NOT EXISTS { ?movie schema:subjectOf $this ; schema:abstract ?abs }
+            }
+        """
+    ] , [
+        sh:message "More than one node points to this plot page with schema:subjectOf." ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT $this WHERE {
+              ?m1 schema:subjectOf $this .
+              ?m2 schema:subjectOf $this .
+              FILTER(?m1 != ?m2)
+            }
+        """
+    ] .
+
+# ---------------------------------------------------------------------------
+# 3.6 Reviews, ratings and values
+# ---------------------------------------------------------------------------
+
+imdb4msh:ReviewShape a sh:NodeShape ;
+    sh:targetClass schema:Review ;
+    sh:severity sh:Violation ;
+    rdfs:label "Review" ;
+    rdfs:comment "A review, held by the movie it reviews (Section 3.6)." ;
+    sh:property imdb4msh:Review-name, imdb4msh:Review-reviewBody, imdb4msh:Review-inLanguage,
+        imdb4msh:Review-itemReviewed, imdb4msh:Review-author, imdb4msh:Review-reviewRating,
+        imdb4msh:Review-dateCreated ;
+    sh:sparql [
+        sh:message "The reviewed movie does not point back to this review with schema:review." ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT $this WHERE {
+              $this schema:itemReviewed ?movie .
+              FILTER NOT EXISTS { ?movie schema:review $this }
+            }
+        """
+    ] .
+
+imdb4msh:Review-name a sh:PropertyShape ;
+    sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Review name" ;
+    rdfs:comment "A review has exactly one schema:name." .
+
+imdb4msh:Review-reviewBody a sh:PropertyShape ;
+    sh:path schema:reviewBody ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Review body" ;
+    rdfs:comment "A review has exactly one schema:reviewBody." .
+
+imdb4msh:Review-inLanguage a sh:PropertyShape ;
+    sh:path schema:inLanguage ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Review language" ;
+    rdfs:comment "A review has exactly one schema:inLanguage." .
+
+imdb4msh:Review-itemReviewed a sh:PropertyShape ;
+    sh:path schema:itemReviewed ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:Movie ;
+    sh:severity sh:Violation ;
+    rdfs:label "Review item" ;
+    rdfs:comment "A review has exactly one schema:itemReviewed, and it is a Movie." .
+
+imdb4msh:Review-author a sh:PropertyShape ;
+    sh:path schema:author ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:or ( imdb4msh:Review-author-person imdb4msh:Review-author-software ) ;
+    sh:severity sh:Violation ;
+    rdfs:label "Review author" ;
+    rdfs:comment "A review has exactly one schema:author, a Person or a SoftwareApplication." .
+
+imdb4msh:Review-author-person sh:class schema:Person .
+imdb4msh:Review-author-software sh:class schema:SoftwareApplication .
+
+imdb4msh:Review-reviewRating a sh:PropertyShape ;
+    sh:path schema:reviewRating ; sh:maxCount 1 ; sh:class schema:Rating ;
+    sh:severity sh:Violation ;
+    rdfs:label "Review rating" ;
+    rdfs:comment "A review has at most one schema:reviewRating, and it is a Rating." .
+
+imdb4msh:Review-dateCreated a sh:PropertyShape ;
+    sh:path schema:dateCreated ; sh:maxCount 1 ; sh:datatype xsd:date ;
+    sh:severity sh:Violation ;
+    rdfs:label "Review date" ;
+    rdfs:comment "A review has at most one schema:dateCreated of datatype xsd:date." .
+
+imdb4msh:AggregateRatingShape a sh:NodeShape ;
+    sh:targetClass schema:AggregateRating ;
+    sh:severity sh:Violation ;
+    rdfs:label "Aggregate rating" ;
+    rdfs:comment "An aggregate rating. The IRI form is the IMDb rating (best 10, worst 1, with itemReviewed and ratingCount). The blank-node form is Metacritic (best 100, worst 0, with name and the criticreviews URL) (Section 3.6)." ;
+    sh:property imdb4msh:AggregateRating-ratingValue, imdb4msh:AggregateRating-bestRating,
+        imdb4msh:AggregateRating-worstRating ;
+    sh:or ( imdb4msh:AggregateRating-imdb imdb4msh:AggregateRating-metacritic ) .
+
+imdb4msh:AggregateRating-ratingValue a sh:PropertyShape ;
+    sh:path schema:ratingValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+    sh:severity sh:Violation ;
+    rdfs:label "Aggregate rating value" ;
+    rdfs:comment "An aggregate rating has exactly one schema:ratingValue of datatype xsd:decimal." .
+
+imdb4msh:AggregateRating-bestRating a sh:PropertyShape ;
+    sh:path schema:bestRating ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+    sh:severity sh:Violation ;
+    rdfs:label "Aggregate best" ;
+    rdfs:comment "An aggregate rating has exactly one schema:bestRating of datatype xsd:integer." .
+
+imdb4msh:AggregateRating-worstRating a sh:PropertyShape ;
+    sh:path schema:worstRating ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+    sh:severity sh:Violation ;
+    rdfs:label "Aggregate worst" ;
+    rdfs:comment "An aggregate rating has exactly one schema:worstRating of datatype xsd:integer." .
+
+imdb4msh:AggregateRating-imdb a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:severity sh:Violation ;
+    rdfs:label "IMDb aggregate rating" ;
+    rdfs:comment "IMDb form of AggregateRating: an IRI with exactly one itemReviewed, exactly one integer ratingCount, bestRating 10 and worstRating 1." ;
+    sh:property [
+        sh:path schema:itemReviewed ; sh:minCount 1 ; sh:maxCount 1
+    ] , [
+        sh:path schema:ratingCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer
+    ] , [
+        sh:path schema:bestRating ; sh:hasValue 10
+    ] , [
+        sh:path schema:worstRating ; sh:hasValue 1
+    ] .
+
+imdb4msh:AggregateRating-metacritic a sh:NodeShape ;
+    sh:nodeKind sh:BlankNode ;
+    sh:severity sh:Violation ;
+    rdfs:label "Metacritic aggregate rating" ;
+    rdfs:comment "Metacritic form of AggregateRating: a blank node with exactly one name, exactly one criticreviews URL, bestRating 100 and worstRating 0." ;
+    sh:property [
+        sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1
+    ] , [
+        sh:path schema:url ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:pattern "^https://www\\.imdb\\.com/title/tt[0-9]+/criticreviews/$"
+    ] , [
+        sh:path schema:bestRating ; sh:hasValue 100
+    ] , [
+        sh:path schema:worstRating ; sh:hasValue 0
+    ] .
+
+imdb4msh:RatingShape a sh:NodeShape ;
+    sh:targetClass schema:Rating ;
+    sh:severity sh:Violation ;
+    rdfs:label "Rating" ;
+    rdfs:comment "A review rating (Section 3.6)." ;
+    sh:property imdb4msh:Rating-ratingValue, imdb4msh:Rating-bestRating, imdb4msh:Rating-worstRating .
+
+imdb4msh:Rating-ratingValue a sh:PropertyShape ;
+    sh:path schema:ratingValue ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:or ( imdb4msh:integer imdb4msh:decimal ) ;
+    sh:severity sh:Violation ;
+    rdfs:label "Rating value" ;
+    rdfs:comment "A rating has exactly one schema:ratingValue, xsd:integer or xsd:decimal." .
+
+imdb4msh:Rating-bestRating a sh:PropertyShape ;
+    sh:path schema:bestRating ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+    sh:severity sh:Violation ;
+    rdfs:label "Rating best" ;
+    rdfs:comment "A rating has exactly one schema:bestRating of datatype xsd:integer." .
+
+imdb4msh:Rating-worstRating a sh:PropertyShape ;
+    sh:path schema:worstRating ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+    sh:severity sh:Violation ;
+    rdfs:label "Rating worst" ;
+    rdfs:comment "A rating has exactly one schema:worstRating of datatype xsd:integer." .
+
+imdb4msh:SoftwareApplicationShape a sh:NodeShape ;
+    sh:targetClass schema:SoftwareApplication ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:severity sh:Violation ;
+    rdfs:label "Software application" ;
+    rdfs:comment "A software application is closed: only rdf:type and schema:name (Section 3.6)." ;
+    sh:property imdb4msh:SoftwareApplication-name .
+
+imdb4msh:SoftwareApplication-name a sh:PropertyShape ;
+    sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Software name" ;
+    rdfs:comment "A software application has exactly one schema:name." .
+
+imdb4msh:MonetaryAmountShape a sh:NodeShape ;
+    sh:targetClass schema:MonetaryAmount ;
+    sh:severity sh:Violation ;
+    rdfs:label "Monetary amount" ;
+    rdfs:comment "A monetary amount (Section 3.6)." ;
+    sh:property imdb4msh:MonetaryAmount-currency, imdb4msh:MonetaryAmount-value, imdb4msh:MonetaryAmount-description .
+
+imdb4msh:MonetaryAmount-currency a sh:PropertyShape ;
+    sh:path schema:currency ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "USD" ) ;
+    sh:severity sh:Violation ;
+    rdfs:label "Currency" ;
+    rdfs:comment "A monetary amount has exactly one schema:currency, and it is USD." .
+
+imdb4msh:MonetaryAmount-value a sh:PropertyShape ;
+    sh:path schema:value ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:or ( imdb4msh:decimal imdb4msh:integer ) ;
+    sh:severity sh:Violation ;
+    rdfs:label "Money value" ;
+    rdfs:comment "A monetary amount has exactly one schema:value, xsd:decimal or xsd:integer." .
+
+imdb4msh:MonetaryAmount-description a sh:PropertyShape ;
+    sh:path schema:description ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Money description" ;
+    rdfs:comment "A monetary amount has at most one schema:description." .
+
+imdb4msh:PropertyValueShape a sh:NodeShape ;
+    sh:targetClass schema:PropertyValue ;
+    sh:severity sh:Violation ;
+    rdfs:label "Property value" ;
+    rdfs:comment "A property value (Section 3.6)." ;
+    sh:property imdb4msh:PropertyValue-name, imdb4msh:PropertyValue-value .
+
+imdb4msh:PropertyValue-name a sh:PropertyShape ;
+    sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Property name" ;
+    rdfs:comment "A property value has exactly one schema:name." .
+
+imdb4msh:PropertyValue-value a sh:PropertyShape ;
+    sh:path schema:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:MonetaryAmount ;
+    sh:severity sh:Violation ;
+    rdfs:label "Property amount" ;
+    rdfs:comment "A property value has exactly one schema:value, and it is a MonetaryAmount." .
+
+imdb4msh:QuantitativeValueShape a sh:NodeShape ;
+    sh:targetClass schema:QuantitativeValue ;
+    sh:severity sh:Violation ;
+    rdfs:label "Quantitative value" ;
+    rdfs:comment "A height quantity (Section 3.6)." ;
+    sh:property imdb4msh:QuantitativeValue-value, imdb4msh:QuantitativeValue-unitCode,
+        imdb4msh:QuantitativeValue-description .
+
+imdb4msh:QuantitativeValue-value a sh:PropertyShape ;
+    sh:path schema:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+    sh:severity sh:Violation ;
+    rdfs:label "Quantity value" ;
+    rdfs:comment "A quantitative value has exactly one schema:value of datatype xsd:decimal." .
+
+imdb4msh:QuantitativeValue-unitCode a sh:PropertyShape ;
+    sh:path schema:unitCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "MTR" ;
+    sh:severity sh:Violation ;
+    rdfs:label "Quantity unit" ;
+    rdfs:comment "A quantitative value has exactly one schema:unitCode, MTR." .
+
+imdb4msh:QuantitativeValue-description a sh:PropertyShape ;
+    sh:path schema:description ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Quantity description" ;
+    rdfs:comment "A quantitative value has exactly one schema:description." .
+
+imdb4msh:PlaceShape a sh:NodeShape ;
+    sh:targetClass schema:Place ;
+    sh:severity sh:Violation ;
+    rdfs:label "Place" ;
+    rdfs:comment "A place (Section 3.6)." ;
+    sh:property imdb4msh:Place-description .
+
+imdb4msh:Place-description a sh:PropertyShape ;
+    sh:path schema:description ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Place description" ;
+    rdfs:comment "A place has exactly one schema:description." .
+
+imdb4msh:AwardShape a sh:NodeShape ;
+    sh:targetClass schema:Award ;
+    sh:severity sh:Violation ;
+    rdfs:label "Award" ;
+    rdfs:comment "An award has a schema:name or a schema:description, and each of those at most once (Section 3.6)." ;
+    sh:property imdb4msh:Award-name, imdb4msh:Award-description ;
+    sh:or ( imdb4msh:Award-hasName imdb4msh:Award-hasDescription ) .
+
+imdb4msh:Award-hasName sh:property [ sh:path schema:name ; sh:minCount 1 ] .
+imdb4msh:Award-hasDescription sh:property [ sh:path schema:description ; sh:minCount 1 ] .
+
+imdb4msh:Award-name a sh:PropertyShape ;
+    sh:path schema:name ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Award name" ;
+    rdfs:comment "An award has at most one schema:name." .
+
+imdb4msh:Award-description a sh:PropertyShape ;
+    sh:path schema:description ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Award description" ;
+    rdfs:comment "An award has at most one schema:description." .
+
+imdb4msh:OrganizationShape a sh:NodeShape ;
+    sh:targetClass schema:Organization ;
+    sh:severity sh:Violation ;
+    rdfs:label "Organization" ;
+    rdfs:comment "An organization (Section 3.6)." ;
+    sh:property imdb4msh:Organization-name, imdb4msh:Organization-url .
+
+imdb4msh:Organization-name a sh:PropertyShape ;
+    sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Organization name" ;
+    rdfs:comment "An organization has exactly one schema:name." .
+
+imdb4msh:Organization-url a sh:PropertyShape ;
+    sh:path schema:url ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    rdfs:label "Organization URL" ;
+    rdfs:comment "An organization has exactly one schema:url." .

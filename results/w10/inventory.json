@@ -1,0 +1,406 @@
+{
+  "task": "w10-inventory",
+  "kg": {
+    "path": "data/kg/v1.2/imdb_kg_v1.2.ttl.gz",
+    "sha256": "133b6366eeaccdfee35f19f87885baf3a43b6987ca22e89b800e1b331e0e85b0",
+    "expected_sha256": "133b6366eeaccdfee35f19f87885baf3a43b6987ca22e89b800e1b331e0e85b0",
+    "triples": 1802289
+  },
+  "thresholds": {
+    "free_text_mean_length": 60.0,
+    "prose_min_words": 10,
+    "prose_share": 0.2
+  },
+  "literal_predicates": 26,
+  "literal_predicate_class_pairs": 53,
+  "per_predicate": {
+    "schema:abstract": {
+      "triples": 376,
+      "distinct": 376,
+      "mean_length": 160.4,
+      "max_length": 233,
+      "prose_share": 0.992,
+      "empty": 0,
+      "datatypes": "plain:376",
+      "languages": "none:376"
+    },
+    "schema:alternateName": {
+      "triples": 3178,
+      "distinct": 3016,
+      "mean_length": 15.9,
+      "max_length": 59,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "plain:3178",
+      "languages": "none:3178"
+    },
+    "schema:bestRating": {
+      "triples": 1221,
+      "distinct": 2,
+      "mean_length": 2.3,
+      "max_length": 3,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "http://www.w3.org/2001/XMLSchema#integer:1221",
+      "languages": "none:1221"
+    },
+    "schema:birthDate": {
+      "triples": 3739,
+      "distinct": 3450,
+      "mean_length": 10.0,
+      "max_length": 10,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "http://www.w3.org/2001/XMLSchema#date:3739",
+      "languages": "none:3739"
+    },
+    "schema:caption": {
+      "triples": 34039,
+      "distinct": 22990,
+      "mean_length": 57.8,
+      "max_length": 1789,
+      "prose_share": 0.039,
+      "empty": 9,
+      "datatypes": "plain:34039",
+      "languages": "none:34039"
+    },
+    "schema:characterName": {
+      "triples": 232492,
+      "distinct": 148071,
+      "mean_length": 10.8,
+      "max_length": 86,
+      "prose_share": 0.0,
+      "empty": 6541,
+      "datatypes": "plain:232492",
+      "languages": "none:232492"
+    },
+    "schema:contentRating": {
+      "triples": 370,
+      "distinct": 7,
+      "mean_length": 2.5,
+      "max_length": 9,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "plain:370",
+      "languages": "none:370"
+    },
+    "schema:currency": {
+      "triples": 832,
+      "distinct": 1,
+      "mean_length": 3.0,
+      "max_length": 3,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "plain:832",
+      "languages": "none:832"
+    },
+    "schema:dateCreated": {
+      "triples": 385,
+      "distinct": 376,
+      "mean_length": 10.0,
+      "max_length": 10,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "http://www.w3.org/2001/XMLSchema#date:385",
+      "languages": "none:385"
+    },
+    "schema:datePublished": {
+      "triples": 63783,
+      "distinct": 377,
+      "mean_length": 4.0,
+      "max_length": 10,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "http://www.w3.org/2001/XMLSchema#date:303|http://www.w3.org/2001/XMLSchema#gYear:63480",
+      "languages": "none:63783"
+    },
+    "schema:description": {
+      "triples": 18375,
+      "distinct": 11313,
+      "mean_length": 125.9,
+      "max_length": 2000,
+      "prose_share": 0.4,
+      "empty": 637,
+      "datatypes": "plain:18375",
+      "languages": "none:18375"
+    },
+    "schema:duration": {
+      "triples": 4223,
+      "distinct": 448,
+      "mean_length": 6.6,
+      "max_length": 8,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "http://www.w3.org/2001/XMLSchema#duration:4223",
+      "languages": "none:4223"
+    },
+    "schema:genre": {
+      "triples": 2644,
+      "distinct": 174,
+      "mean_length": 9.6,
+      "max_length": 23,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "plain:2644",
+      "languages": "none:2644"
+    },
+    "schema:height": {
+      "triples": 34039,
+      "distinct": 3358,
+      "mean_length": 3.5,
+      "max_length": 5,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "http://www.w3.org/2001/XMLSchema#integer:34039",
+      "languages": "none:34039"
+    },
+    "schema:inLanguage": {
+      "triples": 1335,
+      "distinct": 74,
+      "mean_length": 7.0,
+      "max_length": 22,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "plain:1335",
+      "languages": "none:1335"
+    },
+    "schema:jobTitle": {
+      "triples": 11467,
+      "distinct": 39,
+      "mean_length": 7.9,
+      "max_length": 33,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "plain:11467",
+      "languages": "none:11467"
+    },
+    "schema:keywords": {
+      "triples": 376,
+      "distinct": 376,
+      "mean_length": 65.6,
+      "max_length": 124,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "plain:376",
+      "languages": "none:376"
+    },
+    "schema:name": {
+      "triples": 76818,
+      "distinct": 64765,
+      "mean_length": 17.0,
+      "max_length": 158,
+      "prose_share": 0.002,
+      "empty": 0,
+      "datatypes": "plain:76818",
+      "languages": "none:76818"
+    },
+    "schema:ratingCount": {
+      "triples": 376,
+      "distinct": 375,
+      "mean_length": 6.2,
+      "max_length": 7,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "http://www.w3.org/2001/XMLSchema#integer:376",
+      "languages": "none:376"
+    },
+    "schema:ratingValue": {
+      "triples": 1221,
+      "distinct": 77,
+      "mean_length": 2.9,
+      "max_length": 5,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "http://www.w3.org/2001/XMLSchema#decimal:921|http://www.w3.org/2001/XMLSchema#integer:300",
+      "languages": "none:1221"
+    },
+    "schema:reviewBody": {
+      "triples": 563,
+      "distinct": 563,
+      "mean_length": 1289.9,
+      "max_length": 6331,
+      "prose_share": 1.0,
+      "empty": 0,
+      "datatypes": "plain:563",
+      "languages": "none:563"
+    },
+    "schema:unitCode": {
+      "triples": 3054,
+      "distinct": 1,
+      "mean_length": 3.0,
+      "max_length": 3,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "plain:3054",
+      "languages": "none:3054"
+    },
+    "schema:uploadDate": {
+      "triples": 3847,
+      "distinct": 3842,
+      "mean_length": 25.3,
+      "max_length": 32,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "http://www.w3.org/2001/XMLSchema#dateTime:3847",
+      "languages": "none:3847"
+    },
+    "schema:value": {
+      "triples": 3886,
+      "distinct": 408,
+      "mean_length": 4.9,
+      "max_length": 25,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "http://www.w3.org/2001/XMLSchema#decimal:3413|http://www.w3.org/2001/XMLSchema#integer:473",
+      "languages": "none:3886"
+    },
+    "schema:width": {
+      "triples": 34039,
+      "distinct": 3529,
+      "mean_length": 3.7,
+      "max_length": 5,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "http://www.w3.org/2001/XMLSchema#integer:34039",
+      "languages": "none:34039"
+    },
+    "schema:worstRating": {
+      "triples": 1221,
+      "distinct": 2,
+      "mean_length": 1.0,
+      "max_length": 1,
+      "prose_share": 0.0,
+      "empty": 0,
+      "datatypes": "http://www.w3.org/2001/XMLSchema#integer:1221",
+      "languages": "none:1221"
+    }
+  },
+  "scope": {
+    "abstract": {
+      "triples": 376,
+      "distinct": 376,
+      "expected_triples": 376,
+      "expected_distinct": null,
+      "matches_expected": true
+    },
+    "bio": {
+      "triples": 5484,
+      "distinct": 5484,
+      "expected_triples": 5484,
+      "expected_distinct": null,
+      "matches_expected": true
+    },
+    "review_body": {
+      "triples": 563,
+      "distinct": 563,
+      "expected_triples": 563,
+      "expected_distinct": null,
+      "matches_expected": true,
+      "of_ai_summaries": 187,
+      "of_user_reviews": 376
+    },
+    "video_description": {
+      "triples": 3210,
+      "distinct": 2859,
+      "expected_triples": 3847,
+      "expected_distinct": 2860,
+      "matches_expected": false
+    },
+    "review_title": {
+      "triples": 376,
+      "distinct": 374,
+      "expected_triples": null,
+      "expected_distinct": null,
+      "matches_expected": true,
+      "user_reviews": 376,
+      "ai_summaries_named_Summary_kept": 187
+    },
+    "username": {
+      "triples": 376,
+      "distinct": 323,
+      "expected_triples": 376,
+      "expected_distinct": null,
+      "matches_expected": true,
+      "author_nodes": 376,
+      "authors_with_several_reviews": 0,
+      "names_per_author_node": {
+        "1": 376
+      },
+      "usernames_with_several_author_nodes": 27,
+      "labels_IMDb_user_1_to_N": 323
+    }
+  },
+  "free_text_outside_scope": [
+    {
+      "predicate": "schema:keywords",
+      "subject_class": "Movie",
+      "triples": 376,
+      "distinct": 376,
+      "mean_length": 65.6,
+      "max_length": 124,
+      "prose_share": 0.0,
+      "declared_out_of_scope": "keywords (facts)"
+    }
+  ],
+  "text_units": {
+    "total": 9951,
+    "by_primary_type": {
+      "video_description": 2831,
+      "bio": 5484,
+      "review_body": 563,
+      "abstract": 376,
+      "username": 323,
+      "review_title": 374
+    },
+    "to_paraphrase": 9628,
+    "strings_in_several_types": {
+      "abstract+video_description": 28
+    },
+    "language_datatype": {
+      "none/plain": 9951
+    }
+  },
+  "shared_with_out_of_scope": {
+    "units_by_type": {
+      "video_description": 199,
+      "review_title": 9,
+      "bio": 2
+    },
+    "triples_by_type_and_predicate": {
+      "video_description": {
+        "schema:name on VideoObject": 1185,
+        "schema:characterName on PerformanceRole (blank)": 7,
+        "schema:name on Movie": 30,
+        "schema:genre on Movie": 427
+      },
+      "review_title": {
+        "schema:name on Movie": 11,
+        "schema:name on MusicComposition (blank)": 2,
+        "schema:name on MusicRecording (blank)": 2
+      },
+      "bio": {
+        "schema:name on Person": 2,
+        "schema:characterName on PerformanceRole (blank)": 1
+      }
+    },
+    "note": "each such string is one literal node, in the graph and in RotatE; replacing only its in-scope occurrences would split the node (Part D requires a bijection on literal nodes)"
+  },
+  "usernames_also_paraphrased": 0,
+  "empty_strings_kept": 637,
+  "sideline_graphs": {
+    "person_audio": {
+      "path": "data/kg/v1.2/person_audio_v1.2.ttl.gz",
+      "sha256": "d6c883c0515991ae4ed0777d36abf58969aea64af3a4aa818db340194456bc9c",
+      "triples": 10827,
+      "in_scope_literal_objects": 0
+    },
+    "sameas_mappings": {
+      "path": "data/kg/v1.2/sameas_mappings_v1.2.ttl",
+      "sha256": "dba4e41556c89a9624adc39e5fcb3b890ecb9ea27092743f900e1f4b25f37225",
+      "triples": 4660,
+      "in_scope_literal_objects": 0
+    }
+  },
+  "runtime_seconds": 51.4,
+  "ok": false
+}

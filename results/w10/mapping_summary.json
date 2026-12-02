@@ -1,0 +1,60 @@
+{
+  "mapping_sha256": "e4a375f9a63d8c0b698f1f03dd337cb354fc45ef0cccf907b95d7fed524f3450",
+  "mapping_path": "<private>/mapping.json",
+  "kg_sha256": "133b6366eeaccdfee35f19f87885baf3a43b6987ca22e89b800e1b331e0e85b0",
+  "texts": 9181,
+  "by_type": {
+    "bio": 5474,
+    "review_title": 294,
+    "abstract": 376,
+    "video_description": 2474,
+    "review_body": 563
+  },
+  "in_graph": 9181,
+  "gold_only": 0,
+  "kept_shared": 210,
+  "kept_shared_by_type": {
+    "video_description": 199,
+    "review_title": 9,
+    "bio": 2
+  },
+  "kept_short": 237,
+  "kept_short_by_type": {
+    "video_description": 158,
+    "review_title": 71,
+    "bio": 8
+  },
+  "bios_with_kept_header": 5472,
+  "manual": 5,
+  "bijection": {
+    "texts": 9181,
+    "new_texts_distinct": true,
+    "duplicate_new_texts": 0,
+    "new_equal_to_an_original": 0,
+    "new_equal_to_an_out_of_scope_literal": 0,
+    "new_equal_to_own_original": 0,
+    "new_empty": 0
+  },
+  "by_stage": {
+    "api": 9098,
+    "regen_whole": 18,
+    "manual": 5,
+    "regen_paragraphs": 11,
+    "recheck": 49
+  },
+  "check_sheet": {
+    "reviewed": true,
+    "pairs": 50,
+    "by_type": {
+      "abstract": 10,
+      "bio": 10,
+      "review_body": 10,
+      "video_description": 10,
+      "review_title": 10
+    },
+    "same_facts_yes": 50,
+    "fluent_yes": 50,
+    "comments": 1
+  },
+  "requests_submitted": 10981
+}

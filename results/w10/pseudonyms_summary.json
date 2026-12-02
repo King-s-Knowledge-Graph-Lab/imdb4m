@@ -1,0 +1,10 @@
+{
+  "kg_sha256": "133b6366eeaccdfee35f19f87885baf3a43b6987ca22e89b800e1b331e0e85b0",
+  "author_nodes": 376,
+  "usernames": 323,
+  "labels": "IMDb user 1 .. IMDb user 323",
+  "usernames_with_several_reviews": 27,
+  "max_reviews_per_username": 8,
+  "pseudonyms_sha256": "51ec82de3effc8e80ebd5a1f30281bc3dd574c33b5114510bed18122503d6893",
+  "pseudonyms_path": "<private>/pseudonyms.json"
+}

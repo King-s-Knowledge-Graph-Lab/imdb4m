@@ -1,0 +1,74 @@
+{
+  "kg_in": {
+    "path": "data/kg/v1.2/imdb_kg_v1.2.ttl.gz",
+    "sha256": "133b6366eeaccdfee35f19f87885baf3a43b6987ca22e89b800e1b331e0e85b0",
+    "expected": "133b6366eeaccdfee35f19f87885baf3a43b6987ca22e89b800e1b331e0e85b0"
+  },
+  "pre_checks": {
+    "mapping_entries": 9504,
+    "new_literals_distinct": true,
+    "originals_present_in_input": 9504,
+    "originals_all_present": true,
+    "new_literals_absent_from_input": true,
+    "originals_only_in_scope": true,
+    "originals_also_out_of_scope": 0,
+    "originals_plain": true,
+    "input_rewrite_byte_identical": true
+  },
+  "checks": {
+    "counts_before": {
+      "triples": 1802289,
+      "nodes": 656384,
+      "uri_nodes": 139981,
+      "literal_nodes": 259481,
+      "bnode_nodes": 256922,
+      "predicates": 60,
+      "classes": 19
+    },
+    "counts_after": {
+      "triples": 1802289,
+      "nodes": 656384,
+      "uri_nodes": 139981,
+      "literal_nodes": 259481,
+      "bnode_nodes": 256922,
+      "predicates": 60,
+      "classes": 19
+    },
+    "counts_unchanged": true,
+    "counts_as_expected": true,
+    "inverse_mapped_equals_input": true,
+    "inverse_mapped_only_in_input": 0,
+    "inverse_mapped_only_in_output": 0,
+    "literal_nodes_before": 259481,
+    "literal_nodes_after": 259481,
+    "literal_nodes_bijection": true,
+    "originals_remaining": 0,
+    "changed_triples": 9699,
+    "side_graphs": {
+      "person_audio": {
+        "sha256": "d6c883c0515991ae4ed0777d36abf58969aea64af3a4aa818db340194456bc9c",
+        "originals": 0
+      },
+      "sameas_mappings": {
+        "sha256": "dba4e41556c89a9624adc39e5fcb3b890ecb9ea27092743f900e1f4b25f37225",
+        "originals": 0
+      }
+    },
+    "side_graphs_free_of_originals": true,
+    "ok": true
+  },
+  "ok": true,
+  "backup": {
+    "path": "~/imdb4m_backup/imdb_kg_v1.2_pre_w10.ttl.gz",
+    "sha256": "133b6366eeaccdfee35f19f87885baf3a43b6987ca22e89b800e1b331e0e85b0"
+  },
+  "kg_out": {
+    "path": "data/kg/v1.2/imdb_kg_v1.2.ttl.gz",
+    "sha256": "63bba980903353014a9a9471b4d8dfaf878f037dd23ddfacf597ba71907c4001",
+    "bytes": 11199683,
+    "plain": "data/kg/v1.2/imdb_kg_v1.2.ttl",
+    "plain_sha256": "f239461dc7376c75c5f1566062ce1e26a7fe1f15391bf9687621368804f530da"
+  },
+  "runtime_seconds": 160.3,
+  "git_commit": "bcc3e57231ff6fa16eb638233645e6822639c1c1"
+}

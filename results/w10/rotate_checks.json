@@ -1,0 +1,544 @@
+{
+  "embed_dir": "imdb4m_code/embeddings_output/v1.2",
+  "mapping_labels": 9504,
+  "labels_restored_to_training": 27,
+  "variants": {
+    "full": {
+      "model": {
+        "model_rows": 656384,
+        "table_rows": 656384,
+        "max_abs_difference": 4.470348358154297e-08,
+        "rows_match_sorted_old_labels": true,
+        "ids_that_a_sort_of_the_new_labels_would_misassign": 243481
+      },
+      "all_node_table": {
+        "rows": 656384,
+        "old_labels_present_before": 9504,
+        "mapping_labels": 9504,
+        "schema_unchanged": true,
+        "rows_unchanged": true,
+        "vectors_byte_identical_rowwise": true,
+        "only_relabelled_rows_and_label_columns_changed": true,
+        "old_labels_absent_after": true,
+        "new_labels_present_after": 9504,
+        "labels_unique_after": true,
+        "entity_ids_unique_after": true,
+        "vectors_byte_identical_by_label": true,
+        "ok": true
+      },
+      "uri_table": {
+        "rows": 139981,
+        "literal_rows": 0,
+        "relabelled_ids_present": 0,
+        "unchanged": true
+      },
+      "labels_vs_new_graph": {
+        "graph": 399462,
+        "table": 399462,
+        "only_in_graph": 0,
+        "only_in_table": 0,
+        "equal": true
+      }
+    },
+    "genre": {
+      "model": {
+        "model_rows": 656261,
+        "table_rows": 656261,
+        "max_abs_difference": 2.9802322387695312e-08,
+        "rows_match_sorted_old_labels": true,
+        "ids_that_a_sort_of_the_new_labels_would_misassign": 243359
+      },
+      "all_node_table": {
+        "rows": 656261,
+        "old_labels_present_before": 9504,
+        "mapping_labels": 9504,
+        "schema_unchanged": true,
+        "rows_unchanged": true,
+        "vectors_byte_identical_rowwise": true,
+        "only_relabelled_rows_and_label_columns_changed": true,
+        "old_labels_absent_after": true,
+        "new_labels_present_after": 9504,
+        "labels_unique_after": true,
+        "entity_ids_unique_after": true,
+        "vectors_byte_identical_by_label": true,
+        "ok": true
+      },
+      "uri_table": {
+        "rows": 139981,
+        "literal_rows": 0,
+        "relabelled_ids_present": 0,
+        "unchanged": true
+      },
+      "labels_vs_new_graph": {
+        "graph": 399339,
+        "table": 399339,
+        "only_in_graph": 0,
+        "only_in_table": 0,
+        "equal": true
+      }
+    },
+    "rating": {
+      "model": {
+        "model_rows": 656379,
+        "table_rows": 656379,
+        "max_abs_difference": 5.960464477539063e-08,
+        "rows_match_sorted_old_labels": true,
+        "ids_that_a_sort_of_the_new_labels_would_misassign": 243476
+      },
+      "all_node_table": {
+        "rows": 656379,
+        "old_labels_present_before": 9504,
+        "mapping_labels": 9504,
+        "schema_unchanged": true,
+        "rows_unchanged": true,
+        "vectors_byte_identical_rowwise": true,
+        "only_relabelled_rows_and_label_columns_changed": true,
+        "old_labels_absent_after": true,
+        "new_labels_present_after": 9504,
+        "labels_unique_after": true,
+        "entity_ids_unique_after": true,
+        "vectors_byte_identical_by_label": true,
+        "ok": true
+      },
+      "uri_table": {
+        "rows": 139981,
+        "literal_rows": 0,
+        "relabelled_ids_present": 0,
+        "unchanged": true
+      },
+      "labels_vs_new_graph": {
+        "graph": 399457,
+        "table": 399457,
+        "only_in_graph": 0,
+        "only_in_table": 0,
+        "equal": true
+      }
+    },
+    "decade": {
+      "model": {
+        "model_rows": 656039,
+        "table_rows": 656039,
+        "max_abs_difference": 2.9802322387695312e-08,
+        "rows_match_sorted_old_labels": true,
+        "ids_that_a_sort_of_the_new_labels_would_misassign": 243481
+      },
+      "all_node_table": {
+        "rows": 656039,
+        "old_labels_present_before": 9504,
+        "mapping_labels": 9504,
+        "schema_unchanged": true,
+        "rows_unchanged": true,
+        "vectors_byte_identical_rowwise": true,
+        "only_relabelled_rows_and_label_columns_changed": true,
+        "old_labels_absent_after": true,
+        "new_labels_present_after": 9504,
+        "labels_unique_after": true,
+        "entity_ids_unique_after": true,
+        "vectors_byte_identical_by_label": true,
+        "ok": true
+      },
+      "uri_table": {
+        "rows": 139981,
+        "literal_rows": 0,
+        "relabelled_ids_present": 0,
+        "unchanged": true
+      },
+      "labels_vs_new_graph": {
+        "graph": 399117,
+        "table": 399117,
+        "only_in_graph": 0,
+        "only_in_table": 0,
+        "equal": true
+      }
+    },
+    "language": {
+      "model": {
+        "model_rows": 656334,
+        "table_rows": 656334,
+        "max_abs_difference": 5.960464477539063e-08,
+        "rows_match_sorted_old_labels": true,
+        "ids_that_a_sort_of_the_new_labels_would_misassign": 243431
+      },
+      "all_node_table": {
+        "rows": 656334,
+        "old_labels_present_before": 9504,
+        "mapping_labels": 9504,
+        "schema_unchanged": true,
+        "rows_unchanged": true,
+        "vectors_byte_identical_rowwise": true,
+        "only_relabelled_rows_and_label_columns_changed": true,
+        "old_labels_absent_after": true,
+        "new_labels_present_after": 9504,
+        "labels_unique_after": true,
+        "entity_ids_unique_after": true,
+        "vectors_byte_identical_by_label": true,
+        "ok": true
+      },
+      "uri_table": {
+        "rows": 139981,
+        "literal_rows": 0,
+        "relabelled_ids_present": 0,
+        "unchanged": true
+      },
+      "labels_vs_new_graph": {
+        "graph": 399412,
+        "table": 399412,
+        "only_in_graph": 0,
+        "only_in_table": 0,
+        "equal": true
+      }
+    },
+    "all-labels": {
+      "model": {
+        "model_rows": 655849,
+        "table_rows": 655849,
+        "max_abs_difference": 5.960464477539063e-08,
+        "rows_match_sorted_old_labels": true,
+        "ids_that_a_sort_of_the_new_labels_would_misassign": 243292
+      },
+      "all_node_table": {
+        "rows": 655849,
+        "old_labels_present_before": 9504,
+        "mapping_labels": 9504,
+        "schema_unchanged": true,
+        "rows_unchanged": true,
+        "vectors_byte_identical_rowwise": true,
+        "only_relabelled_rows_and_label_columns_changed": true,
+        "old_labels_absent_after": true,
+        "new_labels_present_after": 9504,
+        "labels_unique_after": true,
+        "entity_ids_unique_after": true,
+        "vectors_byte_identical_by_label": true,
+        "ok": true
+      },
+      "uri_table": {
+        "rows": 139981,
+        "literal_rows": 0,
+        "relabelled_ids_present": 0,
+        "unchanged": true
+      },
+      "labels_vs_new_graph": {
+        "graph": 398927,
+        "table": 398927,
+        "only_in_graph": 0,
+        "only_in_table": 0,
+        "equal": true
+      }
+    },
+    "person-labels": {
+      "model": {
+        "model_rows": 652946,
+        "table_rows": 652946,
+        "max_abs_difference": 2.9802322387695312e-08,
+        "rows_match_sorted_old_labels": true,
+        "ids_that_a_sort_of_the_new_labels_would_misassign": 243481
+      },
+      "all_node_table": {
+        "rows": 652946,
+        "old_labels_present_before": 9504,
+        "mapping_labels": 9504,
+        "schema_unchanged": true,
+        "rows_unchanged": true,
+        "vectors_byte_identical_rowwise": true,
+        "only_relabelled_rows_and_label_columns_changed": true,
+        "old_labels_absent_after": true,
+        "new_labels_present_after": 9504,
+        "labels_unique_after": true,
+        "entity_ids_unique_after": true,
+        "vectors_byte_identical_by_label": true,
+        "ok": true
+      },
+      "uri_table": {
+        "rows": 139981,
+        "literal_rows": 0,
+        "relabelled_ids_present": 0,
+        "unchanged": true
+      },
+      "labels_vs_new_graph": {
+        "graph": 396024,
+        "table": 396024,
+        "only_in_graph": 0,
+        "only_in_table": 0,
+        "equal": true
+      }
+    }
+  },
+  "files": {
+    "kg/kg_pykeen_entities.parquet": {
+      "before": {
+        "sha256": "02c133261bf8410689bb0aa25f28b2bd5c3b3a75eca34b1553e703c9620f2f2d",
+        "bytes": 1255850746,
+        "hard_links": 5
+      },
+      "after": {
+        "sha256": "45fd8d84dfc9b91df7cbef6fdbd0303bbb0d7fad4615fd0dd7e2ecc4c70fc16e",
+        "bytes": 1255904355
+      }
+    },
+    "kg/kg_heldout_genre_pykeen_entities.parquet": {
+      "before": {
+        "sha256": "5bfe3d3d61feab13b8480dd7d91816c87259fb516387f33e34aac8feec95ece1",
+        "bytes": 1255595418,
+        "hard_links": 5
+      },
+      "after": {
+        "sha256": "62c5d15059030f5270b3c10944817c0c04f6d19510dbf49d52c42f4f3775dea8",
+        "bytes": 1255648828
+      }
+    },
+    "kg/kg_heldout_rating_pykeen_entities.parquet": {
+      "before": {
+        "sha256": "1e1dd92b2ae6e52706b8bb34de1598e1b5ef29ee7082b0e7ac51fa4c66b93cf7",
+        "bytes": 1255833578,
+        "hard_links": 5
+      },
+      "after": {
+        "sha256": "795ae4dbb835590d616f188ccf5d167b89671690710df6c75cd9c63365b0172d",
+        "bytes": 1255887161
+      }
+    },
+    "kg/kg_heldout_decade_pykeen_entities.parquet": {
+      "before": {
+        "sha256": "2b0b2856cf81476aa5eb914e4fc5cb391edb497437e800faad6b30afb9c39126",
+        "bytes": 1255036777,
+        "hard_links": 5
+      },
+      "after": {
+        "sha256": "b3847d5ab786803d2e51094cac03c97203ea2f8eb28aa48b0e0907b53911573b",
+        "bytes": 1255090076
+      }
+    },
+    "kg/kg_heldout_language_pykeen_entities.parquet": {
+      "before": {
+        "sha256": "8adafc2276a7fff9c197ce124faf972aeb7cabaa22ced99145124108363314a3",
+        "bytes": 1255733143,
+        "hard_links": 5
+      },
+      "after": {
+        "sha256": "b584fbc58fab47d5db2401414b725f069922347cd2ec3ae1eeebba4b47167a1b",
+        "bytes": 1255786696
+      }
+    },
+    "kg/kg_heldout_all_labels_pykeen_entities.parquet": {
+      "before": {
+        "sha256": "71f02aa3255bb2b5f9689cb7ca6639342c76b11aa3261e15c948e092bdf5f54b",
+        "bytes": 1254731880,
+        "hard_links": 5
+      },
+      "after": {
+        "sha256": "f20da380e266d0e1a74ab8a007e5f821ef60652849f79ece567e832408754ced",
+        "bytes": 1254785354
+      }
+    },
+    "kg/kg_heldout_person_labels_pykeen_entities.parquet": {
+      "before": {
+        "sha256": "83e0e72cae26f62db99e10609708fa971cabf2f994b6184c23a1c67bb07fc13c",
+        "bytes": 1249157397,
+        "hard_links": 5
+      },
+      "after": {
+        "sha256": "4bd5ef058295ba20f5bf19c930a7f66ea5a1145608cc6b393fc371d00ee9cea5",
+        "bytes": 1249211481
+      }
+    },
+    "kg/embeddings.h5": {
+      "before": {
+        "sha256": "59c76be80fe6bc432cad884e9e7ed6710dd19707bce076e2212eeeb6dd6e6bdf",
+        "bytes": 13134297280,
+        "hard_links": 5
+      },
+      "after": {
+        "sha256": "d24ebeea9d7440a8356f1fced263960f3a0132971045f77276cac4f1a3f3021c",
+        "bytes": 13134297280
+      }
+    }
+  },
+  "disk": {
+    "bytes_to_write": 21916236219,
+    "bytes_free": 84125679616
+  },
+  "h5_relabel": {
+    "kg_pykeen_entities": {
+      "rows_relabelled": 9504
+    },
+    "kg_heldout_genre_pykeen_entities": {
+      "rows_relabelled": 9504
+    },
+    "kg_heldout_rating_pykeen_entities": {
+      "rows_relabelled": 9504
+    },
+    "kg_heldout_decade_pykeen_entities": {
+      "rows_relabelled": 9504
+    },
+    "kg_heldout_language_pykeen_entities": {
+      "rows_relabelled": 9504
+    },
+    "kg_heldout_all_labels_pykeen_entities": {
+      "rows_relabelled": 9504
+    },
+    "kg_heldout_person_labels_pykeen_entities": {
+      "rows_relabelled": 9504
+    }
+  },
+  "h5_check": {
+    "same_groups": true,
+    "kg": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_unchanged": true,
+      "filename_unchanged": true,
+      "kg_uri_unchanged": true,
+      "source_url_unchanged": true,
+      "ok": true
+    },
+    "kg_heldout_all_labels": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_unchanged": true,
+      "filename_unchanged": true,
+      "kg_uri_unchanged": true,
+      "source_url_unchanged": true,
+      "ok": true
+    },
+    "kg_heldout_all_labels_pykeen_entities": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_equal_to_table": true,
+      "filename_equal_to_table": true,
+      "kg_uri_equal_to_table": true,
+      "node_kind_equal_to_table": true,
+      "pykeen_label_equal_to_table": true,
+      "source_url_equal_to_table": true,
+      "ok": true
+    },
+    "kg_heldout_decade": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_unchanged": true,
+      "filename_unchanged": true,
+      "kg_uri_unchanged": true,
+      "source_url_unchanged": true,
+      "ok": true
+    },
+    "kg_heldout_decade_pykeen_entities": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_equal_to_table": true,
+      "filename_equal_to_table": true,
+      "kg_uri_equal_to_table": true,
+      "node_kind_equal_to_table": true,
+      "pykeen_label_equal_to_table": true,
+      "source_url_equal_to_table": true,
+      "ok": true
+    },
+    "kg_heldout_genre": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_unchanged": true,
+      "filename_unchanged": true,
+      "kg_uri_unchanged": true,
+      "source_url_unchanged": true,
+      "ok": true
+    },
+    "kg_heldout_genre_pykeen_entities": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_equal_to_table": true,
+      "filename_equal_to_table": true,
+      "kg_uri_equal_to_table": true,
+      "node_kind_equal_to_table": true,
+      "pykeen_label_equal_to_table": true,
+      "source_url_equal_to_table": true,
+      "ok": true
+    },
+    "kg_heldout_language": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_unchanged": true,
+      "filename_unchanged": true,
+      "kg_uri_unchanged": true,
+      "source_url_unchanged": true,
+      "ok": true
+    },
+    "kg_heldout_language_pykeen_entities": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_equal_to_table": true,
+      "filename_equal_to_table": true,
+      "kg_uri_equal_to_table": true,
+      "node_kind_equal_to_table": true,
+      "pykeen_label_equal_to_table": true,
+      "source_url_equal_to_table": true,
+      "ok": true
+    },
+    "kg_heldout_person_labels": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_unchanged": true,
+      "filename_unchanged": true,
+      "kg_uri_unchanged": true,
+      "source_url_unchanged": true,
+      "ok": true
+    },
+    "kg_heldout_person_labels_pykeen_entities": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_equal_to_table": true,
+      "filename_equal_to_table": true,
+      "kg_uri_equal_to_table": true,
+      "node_kind_equal_to_table": true,
+      "pykeen_label_equal_to_table": true,
+      "source_url_equal_to_table": true,
+      "ok": true
+    },
+    "kg_heldout_rating": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_unchanged": true,
+      "filename_unchanged": true,
+      "kg_uri_unchanged": true,
+      "source_url_unchanged": true,
+      "ok": true
+    },
+    "kg_heldout_rating_pykeen_entities": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_equal_to_table": true,
+      "filename_equal_to_table": true,
+      "kg_uri_equal_to_table": true,
+      "node_kind_equal_to_table": true,
+      "pykeen_label_equal_to_table": true,
+      "source_url_equal_to_table": true,
+      "ok": true
+    },
+    "kg_pykeen_entities": {
+      "vectors_identical_to_old_h5": true,
+      "attrs_unchanged": true,
+      "datasets_unchanged": true,
+      "entity_id_equal_to_table": true,
+      "filename_equal_to_table": true,
+      "kg_uri_equal_to_table": true,
+      "node_kind_equal_to_table": true,
+      "pykeen_label_equal_to_table": true,
+      "source_url_equal_to_table": true,
+      "ok": true
+    },
+    "ok": true
+  },
+  "ok": true,
+  "runtime_seconds": 643.5,
+  "git_commit": "39c43eb9d02ae29b77ab8319dd224072526747a1"
+}

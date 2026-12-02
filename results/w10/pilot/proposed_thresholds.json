@@ -1,0 +1,20 @@
+{
+  "starting": {
+    "cosine_min": 0.85,
+    "longest_run_max": 6,
+    "length_tol": 0.2,
+    "length_tol_short": 0.5,
+    "short_chars": 40
+  },
+  "thresholds": {
+    "cosine_min": 0.71,
+    "longest_run_max": 11,
+    "length_tol": 0.2,
+    "length_tol_short": 0.5,
+    "short_chars": 40
+  },
+  "notes": [
+    "cosine: the 5th percentile of the lowest type, rounded down",
+    "longest run: the 95th percentile of the highest type"
+  ]
+}

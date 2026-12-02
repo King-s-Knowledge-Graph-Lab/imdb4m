@@ -1,0 +1,84 @@
+{
+  "refs": {
+    "ok": true,
+    "files": {
+      "scripts/shacl/validate.py": {
+        "old": "133b6366eeaccdfee35f19f87885baf3a43b6987ca22e89b800e1b331e0e85b0",
+        "new": "63bba980903353014a9a9471b4d8dfaf878f037dd23ddfacf597ba71907c4001"
+      },
+      "scripts/runs/v12_embeddings.sh": {
+        "old": "133b6366eeaccdfee35f19f87885baf3a43b6987ca22e89b800e1b331e0e85b0",
+        "new": "63bba980903353014a9a9471b4d8dfaf878f037dd23ddfacf597ba71907c4001"
+      },
+      "scripts/runs/v12_rotate.sh": {
+        "old": "133b6366eeaccdfee35f19f87885baf3a43b6987ca22e89b800e1b331e0e85b0",
+        "new": "63bba980903353014a9a9471b4d8dfaf878f037dd23ddfacf597ba71907c4001"
+      },
+      "WORKFLOW.md": {
+        "line_added": true
+      }
+    },
+    "created": "2026-11-27T17:03:37+00:00"
+  },
+  "appendix": {
+    "ok": true,
+    "triples": "333",
+    "predicate_counts_unchanged": true,
+    "sha256": "bad44bd8cd77ff8722906a816e98e09b3a6e77fd9c8fd0f4e2738a9dfe1a5139",
+    "created": "2026-11-27T17:03:47+00:00"
+  },
+  "guide": {
+    "ok": true,
+    "lines_changed": 0,
+    "lines": 257,
+    "created": "2026-11-27T17:03:56+00:00"
+  },
+  "tutorials": {
+    "ok": true,
+    "notebooks": {
+      "01_multimodal_retrieval.ipynb": {
+        "cells_cleared": []
+      },
+      "02_kg_visualization_and_metrics.ipynb": {
+        "cells_cleared": []
+      },
+      "03_reproduce_lift_table_cell.ipynb": {
+        "cells_cleared": []
+      }
+    },
+    "created": "2026-11-27T17:04:04+00:00"
+  },
+  "void": {
+    "ok": true,
+    "exit_code": 0,
+    "created": "2026-11-27T17:04:04+00:00"
+  },
+  "cq": {
+    "ok": true,
+    "exit_code": 0,
+    "byte_identical": true,
+    "sha256": "f0965197c3f436ad0ffbe18f1f6b590a95133beb81865d1edf20777971d95ce4",
+    "created": "2026-11-27T17:18:51+00:00"
+  },
+  "stats": {
+    "ok": true,
+    "compared": 194,
+    "timings_not_compared": 2,
+    "float_rtol": 1e-12,
+    "differences": {},
+    "text_length_statistics": {
+      "kg_statistics_raw.corner_cases.long_literals": {
+        "v1.2": 266,
+        "w10": 276
+      }
+    },
+    "created": "2026-11-27T17:59:50+00:00"
+  },
+  "shacl": {
+    "ok": true,
+    "out": "results/shacl/2026-11-27_w10",
+    "shapes": 146,
+    "differences": {},
+    "created": "2026-11-27T17:53:26+00:00"
+  }
+}

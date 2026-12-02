@@ -1,0 +1,58 @@
+{
+  "decided": "Ioannis Reklos, 2026-11-26, after the first pilot (results/w10/pilot/)",
+  "thresholds": {
+    "cosine_min": 0.8,
+    "cosine_min_by_type": {
+      "review_title": 0.6
+    },
+    "longest_run_max": 6,
+    "length_tol": 0.3,
+    "length_tol_short": 0.5,
+    "short_chars": 40,
+    "rouge_weight": 0.3,
+    "short_cosine_chars": 80,
+    "short_cosine_min": 0.6
+  },
+  "selection": {
+    "candidates_per_request": 3,
+    "output": "structured (JSON schema with paraphrase_1, paraphrase_2, paraphrase_3)",
+    "score": "BGE cosine - 0.3 x ROUGE-L F1, among the candidates that pass every check and collide with no literal",
+    "stored": "every candidate with its measures, failing checks and score (private store)"
+  },
+  "rounds": {
+    "claude-haiku-5-5": "round 0 and up to two regeneration rounds (1, 2), the failing checks of the closest candidate named",
+    "claude-sonnet-5-5": "up to two more rounds (3, 4), same prompt and selection",
+    "then": "manual review (<private>/manual.csv)",
+    "feedback": "a regeneration prompt names exactly what failed (missing tokens, quoted copied runs of four or more words, length deviation, wrong language) and asks to fix only that; Sonnet rounds repeat the no-copying rule more strongly (Ioannis Reklos, 2026-11-26)",
+    "max_tokens": "(revised) min(16384, max(128, 3 x 1.5 x characters / c + 128)) with c = 2.0 characters per token for Haiku and 1.5 for Sonnet (measured in the full run: 5th percentiles 2.02 and 1.92; it was 3.5 for both, which cut off 34 Sonnet and 129 Haiku answers)",
+    "second_stage": "(revised) the texts left after the full run are first rechecked under the revised checks (stored candidates, stored cosine, no API call); what still fails is regenerated: whole texts in a second ladder (rounds 1-2 Haiku, 3-4 Sonnet, from the closest stored candidate, with the specific feedback); review bodies with copied runs paragraph by paragraph (lines over 1,200 characters in chunks of whole sentences of about 800), best of three per piece with the same checks and feedback, two Haiku rounds then one Sonnet round, the pieces joined and the whole text rechecked after each round"
+  },
+  "checks": {
+    "facts": "role labels of the biography headers (Self, Actor, ...) are no facts; '4,1955' is read as 4 and 1955; (revised) a name made only of common words (words written in lower case in at least 3 originals) whose every occurrence starts a sentence or a line, none quoted, is a capitalised first word and not required ('Together they ...'); capitalised in mid-sentence it is ('the Apocalypse'); credit labels ('Directed by', 'Written by', ...) are no facts; a name never spans a line break; a name is kept in any letter case it has in the original ('Big Boss' / 'BIG BOSS'); a number other than a year may be spelled out ('2' -> 'two', '13' -> 'Thirteen'); a year stays in digits, and a decade word ('sixties', \"'60s\") stands for it only where the original has the decade ('1960s'); real misses still fail and are retried with the missing tokens named",
+    "form": "the language of the original (never a translation); a refusal fails; no preamble, no quotation marks",
+    "lexical": "the prompt asks for no more than three consecutive words from the original, except names, titles and text in quotation marks; (revised) protected spans, kept verbatim and excluded from the copied-run count like names: the text inside quotation marks, and in an English original the clauses of three or more words in another language (recognised by its stopwords, or with at least 3 lower-case words of which 75% are in no original in lower case: romanised titles); the prompt asks to keep them exactly",
+    "similarity": "(revised) an original under 80 characters (of the paraphrased part) uses the review-title threshold 0.60"
+  },
+  "texts": {
+    "biographies": "the leading IMDb header (Name. Role: Title.) is kept exactly; only the rest is paraphrased and checked",
+    "short": "texts of at most three words (of the paraphrased part) stay unchanged and are not sent, like the 210 shared strings"
+  },
+  "go_rule": "after the re-pilot, go on to the full run if every type has a 5th-percentile cosine >= 0.85 (0.70 for review titles) and a median longest shared run <= 3, with no translation and no refusal; judged on the accepted paraphrases (Ioannis Reklos, 2026-11-26: review-body median 3.0 passes)",
+  "budget": {
+    "usd": 40,
+    "rule": "before each submission, the spend so far (all W10 API calls) plus the estimate of the submission must not exceed the budget",
+    "prices_usd_per_mtok_batch": {
+      "claude-haiku-5-5": [
+        0.05,
+        0.25
+      ],
+      "claude-sonnet-5-5": [
+        1.0,
+        5.0
+      ]
+    },
+    "prices_source": "https://docs.anthropic.com/en/docs/about-claude/pricing, read on 2026-11-26"
+  },
+  "manual_queue_rule": "if more than 1% of any type is unresolved after all rounds, stop before the manual queue and report the cases grouped by failing check; applied again after the second stage (python -m scripts.w10.paraphrase regen)",
+  "revised": "Ioannis Reklos, 2026-11-26, after the full run (results/w10/full_v2_report.json): the rules marked 2026-11-26 (revised)"
+}

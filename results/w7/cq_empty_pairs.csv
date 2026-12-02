@@ -1,0 +1,88 @@
+cq,question,movie,title
+Q9,What is the Metacritic Score of the movie?,tt0091251,Come and See
+Q9,What is the Metacritic Score of the movie?,tt0113247,La haine
+Q9,What is the Metacritic Score of the movie?,tt0367110,"Swades: We, the People"
+Q9,What is the Metacritic Score of the movie?,tt0405508,Rang De Basanti
+Q9,What is the Metacritic Score of the movie?,tt0986264,Like Stars on Earth
+Q9,What is the Metacritic Score of the movie?,tt10189514,Soorarai Pottru
+Q9,What is the Metacritic Score of the movie?,tt1028532,Hachi: A Dog's Tale
+Q9,What is the Metacritic Score of the movie?,tt2338151,PK
+Q9,What is the Metacritic Score of the movie?,tt2631186,Baahubali: The Beginning
+Q9,What is the Metacritic Score of the movie?,tt3863552,Bajrangi Bhaijaan
+Q9,What is the Metacritic Score of the movie?,tt4430212,Drishyam
+Q9,What is the Metacritic Score of the movie?,tt4849438,Baahubali 2: The Conclusion
+Q9,What is the Metacritic Score of the movie?,tt4857264,The Invisible Guest
+Q9,What is the Metacritic Score of the movie?,tt5074352,Dangal
+Q9,What is the Metacritic Score of the movie?,tt5813916,The Mountain II
+Q9,What is the Metacritic Score of the movie?,tt7838252,K.G.F
+Q9,What is the Metacritic Score of the movie?,tt8108198,Andhadhun
+Q9,What is the Metacritic Score of the movie?,tt8110330,Dil Bechara
+Q11,What is the budget of the movie?,tt0091251,Come and See
+Q11,What is the budget of the movie?,tt0108394,Three Colors: Blue
+Q11,What is the budget of the movie?,tt0109424,Chungking Express
+Q11,What is the budget of the movie?,tt0111495,Three Colors: Red
+Q11,What is the budget of the movie?,tt0118694,In the Mood for Love
+Q11,What is the budget of the movie?,tt0185125,All About My Mother
+Q11,What is the budget of the movie?,tt0287467,Talk to Her
+Q11,What is the budget of the movie?,tt0367110,"Swades: We, the People"
+Q11,What is the budget of the movie?,tt0401383,The Diving Bell and the Butterfly
+Q11,What is the budget of the movie?,tt0405508,Rang De Basanti
+Q11,What is the budget of the movie?,tt0986264,Like Stars on Earth
+Q11,What is the budget of the movie?,tt2338151,PK
+Q11,What is the budget of the movie?,tt3544112,Sing Street
+Q11,What is the budget of the movie?,tt3863552,Bajrangi Bhaijaan
+Q11,What is the budget of the movie?,tt5323662,A Silent Voice
+Q11,What is the budget of the movie?,tt8110330,Dil Bechara
+Q11,What is the budget of the movie?,tt8503618,Hamilton
+Q12,What is the trailer of the movie?,tt0091605,The Name of the Rose
+Q12,What is the trailer of the movie?,tt0107207,In the Name of the Father
+Q12,What is the trailer of the movie?,tt0405094,The Lives of Others
+Q16,What are alternate names of the movie?,tt0108052,Schindler's List
+Q16,What are alternate names of the movie?,tt2278388,The Grand Budapest Hotel
+Q17,What is the content rating of the movie?,tt0082096,Das Boot
+Q17,What is the content rating of the movie?,tt0087544,Nausicaä of the Valley of the Wind
+Q17,What is the content rating of the movie?,tt10189514,Soorarai Pottru
+Q17,What is the content rating of the movie?,tt5311514,Your Name.
+Q17,What is the content rating of the movie?,tt5813916,The Mountain II
+Q17,What is the content rating of the movie?,tt8110330,Dil Bechara
+Q19,Which stills feature a given actor?,tt0092067,Castle in the Sky
+Q19,Which stills feature a given actor?,tt0378194,Kill Bill: Vol. 2
+Q19,Which stills feature a given actor?,tt0978762,Mary and Max
+Q19,Which stills feature a given actor?,tt5311514,Your Name.
+Q20,Which trailers are longer than N minutes?,tt0091605,The Name of the Rose
+Q20,Which trailers are longer than N minutes?,tt0107207,In the Name of the Father
+Q20,Which trailers are longer than N minutes?,tt0405094,The Lives of Others
+Q21,Which soundtracks are by a given composer?,tt0080684,Star Wars: Episode V - The Empire Strikes Back
+Q21,Which soundtracks are by a given composer?,tt0082694,Mad Max 2
+Q21,Which soundtracks are by a given composer?,tt0087800,A Nightmare on Elm Street
+Q21,Which soundtracks are by a given composer?,tt0087884,"Paris, Texas"
+Q21,Which soundtracks are by a given composer?,tt0089881,Ran
+Q21,Which soundtracks are by a given composer?,tt0090605,Aliens
+Q21,Which soundtracks are by a given composer?,tt0091605,The Name of the Rose
+Q21,Which soundtracks are by a given composer?,tt0092991,Evil Dead II
+Q21,Which soundtracks are by a given composer?,tt0093870,RoboCop
+Q21,Which soundtracks are by a given composer?,tt0094625,Akira
+Q21,Which soundtracks are by a given composer?,tt0097441,Glory
+Q21,Which soundtracks are by a given composer?,tt0108394,Three Colors: Blue
+Q21,Which soundtracks are by a given composer?,tt0111495,Three Colors: Red
+Q21,Which soundtracks are by a given composer?,tt0112573,Braveheart
+Q21,Which soundtracks are by a given composer?,tt0299977,Hero
+Q21,Which soundtracks are by a given composer?,tt0317705,The Incredibles
+Q21,Which soundtracks are by a given composer?,tt0325710,The Last Samurai
+Q21,Which soundtracks are by a given composer?,tt0338564,Infernal Affairs
+Q21,Which soundtracks are by a given composer?,tt0353969,Memories of Murder
+Q21,Which soundtracks are by a given composer?,tt0440963,The Bourne Ultimatum
+Q21,Which soundtracks are by a given composer?,tt1028532,Hachi: A Dog's Tale
+Q21,Which soundtracks are by a given composer?,tt1201607,Harry Potter and the Deathly Hallows: Part 2
+Q21,Which soundtracks are by a given composer?,tt1220719,Ip Man
+Q21,Which soundtracks are by a given composer?,tt1602620,Amour
+Q21,Which soundtracks are by a given composer?,tt1832382,A Separation
+Q21,Which soundtracks are by a given composer?,tt1954470,Gangs of Wasseypur
+Q21,Which soundtracks are by a given composer?,tt8267604,Capernaum
+Q21,Which soundtracks are by a given composer?,tt8579674,1917
+Q22,Which characters do the actors play in the movie?,tt0310793,Bowling for Columbine
+Q22,Which characters do the actors play in the movie?,tt10189514,Soorarai Pottru
+Q22,Which characters do the actors play in the movie?,tt10272386,The Father
+Q22,Which characters do the actors play in the movie?,tt2948372,Soul
+Q22,Which characters do the actors play in the movie?,tt8110330,Dil Bechara
+Q22,Which characters do the actors play in the movie?,tt8503618,Hamilton

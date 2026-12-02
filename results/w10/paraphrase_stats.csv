@@ -1,0 +1,7 @@
+type,n,cosine_median,cosine_p5,longest_run_median,longest_run_max,rouge_l_median,length_ratio_median,accepted_round_0,accepted_round_1,accepted_round_2,accepted_round_3,accepted_round_4,accepted_round_5,accepted_round_6,accepted_round_7,regenerated,manual
+abstract,376,0.928743,0.8767,2.0,6,0.357143,1.137957,350,22,2,2,0,0,0,0,26,0
+bio,5474,0.978411,0.946735,2.0,8,0.588235,1.169332,4901,429,65,61,13,1,0,1,570,3
+review_body,563,0.953057,0.904823,4.0,6,0.378049,1.066893,384,73,33,35,25,7,3,2,178,1
+video_description,2474,0.935109,0.859031,2.0,6,0.4,1.116392,2183,204,32,35,15,0,0,4,290,1
+review_title,294,0.885331,0.770972,1.0,4,0.247449,1.020008,270,22,0,2,0,0,0,0,24,0
+all,9181,0.968434,0.879585,2.0,8,0.511628,1.150943,8088,750,132,135,53,8,3,7,1088,5

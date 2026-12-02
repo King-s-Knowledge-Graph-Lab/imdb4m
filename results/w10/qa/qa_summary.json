@@ -1,0 +1,78 @@
+{
+  "overall": {
+    "Question": "OVERALL",
+    "Instances": "360",
+    "Exact Match Rate": "0.9444444444444444",
+    "Precision (Exact)": "0.990063233965673",
+    "Recall (Exact)": "0.9794459338695264",
+    "F1 (Exact)": "0.9847259658580413",
+    "Precision (Levenshtein)": "0.990063233965673",
+    "Recall (Levenshtein)": "0.9794459338695264",
+    "F1 (Levenshtein)": "0.9847259658580413",
+    "Avg Levenshtein Similarity": "0.990063233965673"
+  },
+  "plot": {
+    "Question": "What is the plot of the movie?",
+    "Instances": "20",
+    "Exact Match Rate": "1.0",
+    "Precision (Exact)": "1.0",
+    "Recall (Exact)": "1.0",
+    "F1 (Exact)": "1.0",
+    "Precision (Levenshtein)": "1.0",
+    "Recall (Levenshtein)": "1.0",
+    "F1 (Levenshtein)": "1.0",
+    "Avg Levenshtein Similarity": "1.0"
+  },
+  "against_v12": {
+    "Exact Match Rate": {
+      "expected": 0.9444444444444444,
+      "got": 0.9444444444444444,
+      "equal": true
+    },
+    "F1 (Exact)": {
+      "expected": 0.9844322344322345,
+      "got": 0.9847259658580413,
+      "equal": false
+    }
+  },
+  "comma_split": {
+    "w10": {
+      "split": {
+        "exact_match_rate": 0.9444444444444444,
+        "f1_exact": 0.9847259658580413,
+        "predicted_items": 1107,
+        "gold_items": 1119,
+        "plot_gold_items": 61
+      },
+      "plot_unsplit": {
+        "exact_match_rate": 0.9444444444444444,
+        "f1_exact": 0.9841417910447762,
+        "predicted_items": 1066,
+        "gold_items": 1078,
+        "plot_gold_items": 20
+      }
+    },
+    "v1.2": {
+      "split": {
+        "exact_match_rate": 0.9444444444444444,
+        "f1_exact": 0.9844322344322345,
+        "predicted_items": 1086,
+        "gold_items": 1098,
+        "plot_gold_items": 40
+      },
+      "plot_unsplit": {
+        "exact_match_rate": 0.9444444444444444,
+        "f1_exact": 0.9841417910447762,
+        "predicted_items": 1066,
+        "gold_items": 1078,
+        "plot_gold_items": 20
+      }
+    }
+  },
+  "passed": false,
+  "kg_sha256": "63bba980903353014a9a9471b4d8dfaf878f037dd23ddfacf597ba71907c4001",
+  "gold": "results/w10/QA_gold_mapped.json",
+  "gold_sha256": "f0ca0ed143f2334d41f0d36b820503f79b69a2ea68ab5c2326e1f23b2de4dd0c",
+  "git_commit": "55ecab4e427d5625b4fc788ae878c306f6385395",
+  "created": "2026-11-27T17:03:15+00:00"
+}
