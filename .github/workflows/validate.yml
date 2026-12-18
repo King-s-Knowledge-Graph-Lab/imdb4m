@@ -1,0 +1,67 @@
+name: Validation
+
+# Runs whenever the repository changes: the test suite (with a conforming and a non-conforming
+# fixture for every SHACL shape), the 22 competency questions on the released graph, and the
+# SHACL shapes on the released graph with its Wikidata links.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  ZENODO: https://zenodo.org/records/24309527/files
+  KG: data/kg/v1.2/imdb_kg_v1.2.ttl.gz
+  KG_SHA256: 63bba980903353014a9a9471b4d8dfaf878f037dd23ddfacf597ba71907c4001
+
+jobs:
+  tests:
+    name: Test suite and competency questions
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: requirements-reproduce.txt
+      - name: Install the requirements
+        run: pip install -r requirements-reproduce.txt
+      - name: Test suite
+        run: pytest -q --ignore=cq_tests
+      - name: Download the released graph from Zenodo
+        run: |
+          mkdir -p data/kg/v1.2
+          curl -fsSL --retry 5 --retry-delay 10 -o "$KG" "$ZENODO/kg__imdb_kg_v1.2.ttl.gz?download=1"
+          echo "$KG_SHA256  $KG" | sha256sum -c -
+      - name: Competency questions on the released graph
+        run: IMDB4M_KG="$KG" pytest cq_tests -q
+
+  shacl:
+    name: SHACL validation of the released graph
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: requirements-reproduce.txt
+      - name: Install the requirements
+        run: pip install -r requirements-reproduce.txt
+      - name: Download the released graph, its Wikidata links and the person labels from Zenodo
+        run: |
+          mkdir -p data/kg/v1.2 results/w4_person_lift/labels
+          curl -fsSL --retry 5 --retry-delay 10 -o "$KG" "$ZENODO/kg__imdb_kg_v1.2.ttl.gz?download=1"
+          curl -fsSL --retry 5 --retry-delay 10 -o data/kg/v1.2/sameas_mappings_v1.2.ttl "$ZENODO/kg__sameas_mappings_v1.2.ttl?download=1"
+          curl -fsSL --retry 5 --retry-delay 10 -o results/w4_person_lift/labels/person_labels.csv "$ZENODO/evaluation__persons__labels__person_labels.csv?download=1"
+          echo "$KG_SHA256  $KG" | sha256sum -c -
+      - name: Validate the graph against shapes/imdb4m_shapes.ttl
+        run: python -m scripts.shacl.validate --out shacl_report
+      - name: Keep the validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shacl-report
+          path: shacl_report

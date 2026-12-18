@@ -108,6 +108,9 @@ The test suite runs with `pytest`; tests that need the raw data or the build out
 `IMDB4M_KG=<package>/kg/imdb_kg_v1.2.ttl.gz` enables the competency-question tests, and `IMDB4M_PACKAGE=<package>`
 the end-to-end `--quick` run.
 
+A GitHub action (`.github/workflows/validate.yml`) runs the test suite, the competency questions and the SHACL
+validation of the released graph on every push and pull request.
+
 ## 5. Query the graph
 
 The graph and its Wikidata links can be queried at a public, read-only SPARQL endpoint, as two named graphs:
