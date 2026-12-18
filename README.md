@@ -110,7 +110,8 @@ the end-to-end `--quick` run.
 
 ## 5. Query the graph
 
-There is no public SPARQL endpoint; the graph loads into an in-memory store:
+The graph and its Wikidata links can be queried at a public, read-only SPARQL endpoint, as two named graphs:
+<https://radio.liverpool.ac.uk/imdb4m/sparql>. The graph also loads into an in-memory store:
 
 ```python
 import gzip, pyoxigraph as ox
@@ -169,10 +170,9 @@ one on Zenodo.
 If you use IMDB4M, please cite the paper and the dataset:
 
 ```bibtex
-@article{reklos2026imdb4m,
+@unpublished{reklos2026imdb4m,
   title   = {{IMDB4M}: a Multimodal Knowledge Graph of Movies with Linked Media and Embeddings},
   author  = {Reklos, Ioannis and de Berardinis, Jacopo and Simperl, Elena and Mero{\~n}o-Pe{\~n}uela, Albert},
-  journal = {Transactions on Graph Data and Knowledge},
   year    = {2026},
   note    = {Under review}
 }
